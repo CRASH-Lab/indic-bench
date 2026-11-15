@@ -1,0 +1,24 @@
+# LLM judge for comparison with the Jev / decision-model runs in decision_models_pipeline/.
+# Same rules those models received (prompts/judge.md), temperature 0,
+# 3 judgments with majority vote (matching the decision models' 3 samples).
+model:
+  provider: "openrouter"
+  model: "deepseek/deepseek-v4-flash"
+  temperature: 0
+  seed: 20260825
+  provider_order:
+    - "deepinfra/fp8"
+  allow_fallbacks: false
+  # Reasoning tokens count against max_tokens, so leave headroom for high.
+  max_tokens: 16000
+  max_retry_tokens: 32000
+  final_max_tokens: null
+  # Model default: no reasoning parameter is sent (same as the earlier DeepSeek
+  # judge runs); on this route that means no thinking.
+  thinking_level: null
+  input_price_per_million: 0.09
+  output_price_per_million: 0.18
+
+prompt_path: "prompts/judge.md"
+semantic_validation_retries: 2
+judgments_per_run: 3

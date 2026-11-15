@@ -1,0 +1,45 @@
+# Secrets and environments
+.env
+.venv/
+
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+
+# Generated transcripts, judge reports and analysis outputs
+outputs/
+final_outputs/
+decision_models_pipeline/outputs/
+decision_models_pipeline/*-english-v1/
+decision_models_pipeline/10cases/
+decision_models_pipeline/analysis/**/*.png
+decision_models_pipeline/analysis/**/*.pdf
+decision_models_pipeline/analysis/**/*.svg
+decision_models_pipeline/analysis/**/*.csv
+decision_models_pipeline/analysis/**/*.xlsx
+decision_models_pipeline/analysis/**/*.xlsm
+decision_models_pipeline/analysis/**/*.txt
+decision_models_pipeline/analysis/accuracy_bars/logos/
+*.log
+
+# Study data kept outside version control (patient cases, rubrics, ground truth)
+Inputs/
+*.xlsx
+*.xlsm
+decision_models_pipeline/*.csv
+
+# Local experiments not part of this release
+archive/
+jev_as_judge/
+cleaned_outputs/
+jev_vs_deepseek/
+testing_models/
+100B_param/
+30B_param/
+lang_summary.csv
+rubric_analysis.csv

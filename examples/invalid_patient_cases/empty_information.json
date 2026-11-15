@@ -1,0 +1,15 @@
+{
+  "case_id": "INVALID_EMPTY_INFORMATION",
+  "patient_identity": {
+    "age_years": 56,
+    "sex": "Male",
+    "region": "West Bengal"
+  },
+  "initial_message": "I feel weak.",
+  "reveal_if_asked": [
+    {
+      "topic": "fever",
+      "information": []
+    }
+  ]
+}

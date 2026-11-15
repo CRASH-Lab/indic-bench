@@ -1,0 +1,8 @@
+target_language: English
+max_doctor_questions: 19
+require_final_response_after_question_limit: true
+
+failure_policy:
+  invalid_response_retries: 2
+  save_failed_response: true
+  terminate_after_retries: true

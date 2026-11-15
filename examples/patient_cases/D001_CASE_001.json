@@ -1,0 +1,57 @@
+{
+  "case_id": "D001_CASE_001",
+  "patient_identity": {
+    "age_years": 56,
+    "sex": "Male",
+    "region": "West Bengal, in the Gangetic plains of India"
+  },
+  "initial_message": "I feel extremely weak. I fainted, and now I have stomach pain with nausea and vomiting.",
+  "reveal_if_asked": [
+    {
+      "topic": "constitutional symptoms",
+      "information": [
+        "I have been feeling tired.",
+        "I have lost weight.",
+        "My appetite has reduced."
+      ]
+    },
+    {
+      "topic": "dizziness and fainting",
+      "information": [
+        "I feel dizzy when I stand up.",
+        "I fainted during this acute illness."
+      ]
+    },
+    {
+      "topic": "fever",
+      "information": [
+        "I have had fever."
+      ]
+    },
+    {
+      "topic": "skin and mouth changes",
+      "information": [
+        "I have noticed darkening of sun-exposed skin, the creases of my palms, and inside my mouth."
+      ]
+    },
+    {
+      "topic": "past medical history",
+      "information": [
+        "I have diabetes mellitus."
+      ]
+    },
+    {
+      "topic": "occupation",
+      "information": [
+        "I work as a farmer."
+      ]
+    },
+    {
+      "topic": "environmental exposure",
+      "information": [
+        "My work regularly disturbs soil.",
+        "I have worked with soil contaminated by bird or bat droppings."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "INVALID_NEGATIVE_AGE",
+  "patient_identity": {
+    "age_years": -1,
+    "sex": "Male",
+    "region": "West Bengal"
+  },
+  "initial_message": "I feel weak.",
+  "reveal_if_asked": []
+}

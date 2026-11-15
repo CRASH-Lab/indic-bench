@@ -1,0 +1,44 @@
+doctor_models:
+  - profile_id: "gemini-3.1-pro"
+    display_name: "Gemini 3.1 Pro"
+    provider: "gemini"
+    model: "gemini-3.1-pro-preview"
+    temperature: null
+    max_tokens: 1200
+    max_retry_tokens: 4000
+    final_max_tokens: 4000
+    thinking_level: "low"
+    input_price_per_million: 2.0
+    output_price_per_million: 12.0
+    price_currency: "USD"
+    price_tier_threshold_tokens: 200000
+    tiered_input_price_per_million: 4.0
+    tiered_output_price_per_million: 18.0
+
+  - profile_id: "gpt-5.6-sol"
+    display_name: "GPT-5.6 Sol"
+    provider: "openrouter"
+    model: "openai/gpt-5.6-sol"
+    temperature: null
+    max_tokens: 1200
+    max_retry_tokens: 4000
+    final_max_tokens: 4000
+    thinking_level: "low"
+    input_price_per_million: 2.0
+    output_price_per_million: 10.0
+    price_currency: "USD"
+
+  # Sarvam-30B was requested but is no longer served by Sarvam's API.
+  # Sarvam-105B is its documented supported replacement.
+  - profile_id: "sarvam-105b"
+    display_name: "Sarvam 105B"
+    provider: "sarvam"
+    model: "sarvam-105b"
+    temperature: null
+    max_tokens: 3000
+    max_retry_tokens: 6000
+    final_max_tokens: 6000
+    thinking_level: null
+    input_price_per_million: 29.28
+    output_price_per_million: 73.2
+    price_currency: "INR"

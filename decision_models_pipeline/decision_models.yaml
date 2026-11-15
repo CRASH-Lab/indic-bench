@@ -1,0 +1,104 @@
+# Every decision model judged on the 10 physician-reviewed cases.
+#
+# Used by run_decision_models.py:
+#
+#   python -m decision_models_pipeline.run_decision_models                  # all stages, all enabled models
+#   python -m decision_models_pipeline.run_decision_models --models Laya    # one model
+#   python -m decision_models_pipeline.run_decision_models --stages analyse sheet
+#
+# Paths are relative to decision_models_pipeline/. API keys are never stored here: each
+# model names the .env variable that holds its key.
+#
+# Every model gets the same inputs: the transcripts and rubrics of the Jev
+# reference run (source_run), checked by SHA-256 before anything is sent.
+
+source_run: all-ten-english-v1
+inputs_dir: 10cases
+ground_truth: "10 cases (ground truth + Jev) rubrics - Sheet2.csv"
+workbook: "10 cases (ground truth + Jev + all judges) rubrics.xlsx"
+analysis_dir: analysis/probability_analysis
+
+# Defaults for every model below; any of these can be set per model.
+defaults:
+  base_url: https://openrouter.ai/api
+  decisions_path: /alpha/decisions
+  api_key_env: OPENROUTER_API_KEY
+  auth_scheme: Bearer
+  extra_body: {}
+  timeout_seconds: 60
+  workers: 3
+  enabled: true
+
+decision_models:
+  # The reference run. Its decisions are already in the ground-truth sheet, so
+  # the judge stage never reruns it; it is still analysed.
+  - name: Jev
+    model: "~typesafe/jev-latest"
+    label: Jev English
+    run_dir: all-ten-english-v1
+    analysis: jev
+    reference: true
+
+  - name: Clef
+    model: cloudflare/clef
+    run_dir: clef-english-v1
+    analysis: clef
+
+  - name: DrexMax
+    model: nace-ai/drex-max
+    label: Drex Max
+    run_dir: drex-max-english-v1
+    analysis: drex_max
+
+  - name: GPT6Luna
+    model: openai/gpt-6-luna-decisions
+    label: GPT-6 Luna
+    run_dir: gpt-6-luna-decisions-english-v1
+    analysis: gpt6_luna
+
+  - name: Mammoth1
+    model: decision-models/baseten-mammoth-27b-latest
+    label: Mammoth-1
+    run_dir: mammoth-1-baseten-english-v1
+    analysis: mammoth
+    base_url: https://inference.baseten.co
+    decisions_path: /v1/systemone
+    api_key_env: MAMMOTH_API_KEY
+    auth_scheme: Api-Key
+
+  - name: PplxDecider
+    model: perplexity/pplx-decider-v1.2
+    label: Pplx Decider
+    run_dir: pplx-decider-v1.2-english-v1
+    analysis: decider
+
+  - name: SarvamPrism
+    model: sarvam-prism
+    label: Sarvam Prism
+    run_dir: sarvam-prism-english-v1
+    analysis: sarvam_prism
+    base_url: https://api.sarvam.ai
+    decisions_path: /v2/systemone
+    api_key_env: SARVAM_API_KEY
+
+  # Self-hosted: start laya-serve on port 8012 before judging. The larger
+  # limits keep every phase text untruncated.
+  - name: Laya
+    model: laya
+    run_dir: laya-english-v1
+    analysis: laya
+    base_url: http://127.0.0.1:8012
+    decisions_path: /v1/systemone
+    api_key_env: LAYA_API_KEY
+    extra_body: {max_len: 2048, head_max_len: 512}
+    timeout_seconds: 300
+
+# LLM judges (judge.md) are run with replay_llm_judge.py. They give scores
+# without probabilities, so they appear only in the comparison workbook.
+llm_judges:
+  - name: Gemini38Flash
+    model: gemini-3.8-flash
+    run_dir: llm-gemini-3.8-flash-v3_2-english-v1
+  - name: DeepSeekV4Flash
+    model: deepseek/deepseek-v4-flash
+    run_dir: llm-deepseek-v4-flash-v3_2-english-v1

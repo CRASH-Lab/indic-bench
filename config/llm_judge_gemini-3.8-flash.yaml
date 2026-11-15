@@ -1,0 +1,23 @@
+# LLM judge for comparison with the Jev / decision-model runs in decision_models_pipeline/.
+# Same rules those models received (prompts/judge.md), temperature 0,
+# 3 judgments with majority vote (matching the decision models' 3 samples).
+model:
+  provider: "gemini"
+  model: "gemini-3.8-flash"
+  temperature: 0
+  seed: 20260825
+  # Gemini counts thinking tokens against maxOutputTokens, so leave headroom.
+  max_tokens: 16000
+  max_retry_tokens: 32000
+  final_max_tokens: null
+  # Model default: no thinkingConfig is sent. Gemini 3.8 Flash still thinks by
+  # default (it cannot be turned off; supported levels are low, medium, high).
+  thinking_level: null
+  # Gemini API Standard tier, introductory rate through 2026-12-31 (thinking
+  # tokens bill as output). From 2027-01-01: 1.50 input / 7.50 output.
+  input_price_per_million: 0.75
+  output_price_per_million: 3.75
+
+prompt_path: "prompts/judge.md"
+semantic_validation_retries: 2
+judgments_per_run: 3
