@@ -3,7 +3,7 @@
 import httpx
 import pytest
 
-from indic_bench.providers.gemini import GeminiClient, GeminiStructuredOutputError
+from indic_bench.providers.gemini import GeminiClient
 from indic_bench.providers.structured import validate_or_recover
 from indic_bench.schemas import AgentModelConfig, DoctorQuestion
 from pydantic import TypeAdapter

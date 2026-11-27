@@ -52,3 +52,7 @@ packages = ["src/indic_bench"]
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
 testpaths = ["tests", "decision_models_pipeline/tests"]
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["results", "data"]
