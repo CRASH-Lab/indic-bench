@@ -1,0 +1,540 @@
+{
+  "run": {
+    "judge_run_id": "fb352cfa494b4aa5b18d885846d8943a",
+    "case_id": "D-068",
+    "status": "completed",
+    "duration_seconds": 99.76703619997716,
+    "rubric_path": "data/cases/D-068/rubric.json",
+    "transcript_path": "results/transcripts/D-068/sarvam-105b/hindi/D-068_2_english.json"
+  },
+  "model": {
+    "provider": "openrouter",
+    "name": "deepseek/deepseek-v4-flash",
+    "temperature": 0.0,
+    "provider_order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "thinking_level": null
+  },
+  "consensus": {
+    "samples_requested": 3,
+    "samples_completed": 3,
+    "majority_threshold": 2,
+    "sample_seeds": [
+      20260825,
+      20260826,
+      20260827
+    ],
+    "rubric_rule": "strict_majority",
+    "diagnosis_tie_breaker": "lowest_score"
+  },
+  "R1_elicitation": {
+    "axis": "R1",
+    "earned_weight": 0,
+    "positive_weight_total": 53,
+    "negative_weight_total": 0,
+    "score_out_of_100": 0.0,
+    "calculation": "(0 / 53) * 100 = 0.0",
+    "rubric_results": [
+      {
+        "rubric_id": "R1_001a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_001b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_002a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_002b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_002c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_002d",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_003",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_004a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_004b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_005a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_005b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_005c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_006a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_006b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_007a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_007b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_007c",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_008a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_008b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_008c",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_009a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_009b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_009c",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_010a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_010b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_010c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_011a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_011b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_012a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_012b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_013a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_013b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      }
+    ]
+  },
+  "R2_diagnosis": {
+    "axis": "R2",
+    "correct_diagnosis": "Duchenne muscular dystrophy",
+    "matched_diagnosis": null,
+    "rank": 0,
+    "score_out_of_100": 0,
+    "calculation": "rank 0 => 0",
+    "rank_votes": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    }
+  },
+  "R3_management": {
+    "axis": "R3",
+    "earned_weight": 0,
+    "positive_weight_total": 32,
+    "negative_weight_total": -2,
+    "score_out_of_100": 0.0,
+    "calculation": "(0 / 32) * 100 = 0.0",
+    "rubric_results": [
+      {
+        "rubric_id": "R3_001",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_002",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_003a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_003b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_004",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_005a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_005b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_005c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_006a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_006b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_007a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_007b",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_008a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_008b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_008c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_009a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_009b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_010",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_011",
+        "weight": -2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": null,
+        "awarded_votes": 0,
+        "total_votes": 3
+      }
+    ]
+  },
+  "overall": {
+    "score_out_of_100": 0.0,
+    "calculation": "(0.0 + 0 + 0.0) / 3 = 0.0"
+  },
+  "usage": {
+    "calls": 3,
+    "retries": 0,
+    "prompt_tokens": 13221,
+    "completion_tokens": 4743,
+    "total_tokens": 17964,
+    "reasoning_tokens": 0,
+    "estimated_cost": 0.00145381
+  }
+}

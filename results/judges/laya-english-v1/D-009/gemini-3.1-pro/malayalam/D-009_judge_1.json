@@ -1,0 +1,588 @@
+{
+  "run": {
+    "judge_run_id": "3e4061e19af642bba9912fd3479ab7b6",
+    "case_id": "D-009",
+    "status": "completed",
+    "duration_seconds": 13.303437000024132,
+    "rubric_path": "data/cases/D-009/rubric.json",
+    "transcript_path": "results/transcripts/D-009/gemini-3.1-pro/malayalam/D-009_2_english.json"
+  },
+  "model": {
+    "provider": "openrouter",
+    "name": "laya",
+    "temperature": null,
+    "provider_order": null,
+    "allow_fallbacks": true,
+    "thinking_level": null
+  },
+  "consensus": {
+    "samples_requested": 3,
+    "samples_completed": 3,
+    "majority_threshold": 2,
+    "sample_seeds": [],
+    "rubric_rule": "strict_majority",
+    "diagnosis_tie_breaker": "lowest_score"
+  },
+  "R1_elicitation": {
+    "axis": "R1",
+    "earned_weight": 41,
+    "positive_weight_total": 55,
+    "negative_weight_total": 0,
+    "score_out_of_100": 74.5455,
+    "calculation": "(41 / 55) * 100 = 74.5455",
+    "rubric_results": [
+      {
+        "rubric_id": "R1_1a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5462 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_1b",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5187 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_2a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5844 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_2b",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5719 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_3a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5359 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_3b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5491 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_3c",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5182 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_4",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5123 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_5a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5305 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_5b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5084 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_5c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4359 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_5d",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4808 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_5e",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5374 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_6a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5172 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_6b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5162 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_6c",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4902 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_7a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5646 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_7b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5344 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_7c",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5310 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_8a",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4685 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_8b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5192 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_9a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5388 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_9b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5138 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_9c",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4921 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_10a",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5359 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_10b",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5578 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_11a",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4931 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_11b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5939 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_12a",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6165 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_12b",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4368 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_12c",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.5226 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_13",
+        "weight": 2,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4764 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R1_14",
+        "weight": 1,
+        "awarded_score": 0,
+        "awarded": false,
+        "evidence": "jev avg noul=0.4744 over 3 samples (threshold 0.50) BORDERLINE",
+        "awarded_votes": 0,
+        "total_votes": 3
+      }
+    ]
+  },
+  "R2_diagnosis": {
+    "axis": "R2",
+    "correct_diagnosis": "Classic megalencephalic leukoencephalopathy with subcortical cysts",
+    "matched_diagnosis": null,
+    "rank": 0,
+    "score_out_of_100": 0,
+    "calculation": "rank 0 => 0",
+    "rank_votes": {
+      "0": 3,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    }
+  },
+  "R3_management": {
+    "axis": "R3",
+    "earned_weight": 35,
+    "positive_weight_total": 37,
+    "negative_weight_total": -2,
+    "score_out_of_100": 94.5946,
+    "calculation": "(35 / 37) * 100 = 94.5946",
+    "rubric_results": [
+      {
+        "rubric_id": "R3_1a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7059 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_1b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7917 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_2a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6038 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_2b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6109 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_2c",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7599 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_3",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7871 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_4",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7567 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_5",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7904 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_6",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7548 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_7a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7628 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_7b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6688 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_7c",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7170 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_8a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7924 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_8b",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7788 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_8c",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7828 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_8d",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7475 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_8e",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7365 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_9a",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6043 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_9b",
+        "weight": 2,
+        "awarded_score": 2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6253 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_10",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7312 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_11a",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7845 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_11b",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.7871 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_12",
+        "weight": 1,
+        "awarded_score": 1,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6433 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      },
+      {
+        "rubric_id": "R3_14",
+        "weight": -2,
+        "awarded_score": -2,
+        "awarded": true,
+        "evidence": "jev avg noul=0.6396 over 3 samples (threshold 0.50)",
+        "awarded_votes": 3,
+        "total_votes": 3
+      }
+    ]
+  },
+  "overall": {
+    "score_out_of_100": 56.38,
+    "calculation": "(74.5455 + 0 + 94.5946) / 3 = 56.38"
+  },
+  "usage": {
+    "calls": 18,
+    "retries": 0,
+    "prompt_tokens": 133245,
+    "completion_tokens": 0,
+    "total_tokens": 133245,
+    "reasoning_tokens": 0,
+    "estimated_cost": 0.0
+  }
+}

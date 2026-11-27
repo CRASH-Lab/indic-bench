@@ -2,8 +2,9 @@
 # Step 3: score the same 180 transcripts with every decision model in
 # decision_models_pipeline/decision_models.yaml (Jev is the reference run).
 #
-# Inputs:  results/judges/all-ten-english-v1 (job list), results/transcripts/,
-#          data/cases/<case>/rubric.json  (each checked by SHA-256)
+# Inputs:  results/judges/all-ten-english-v1 (job list), plus the unreleased study
+#          transcripts in results/transcripts/ and rubrics in data/cases/<case>/rubric.json
+#          (local folders that git ignore; each file is checked by SHA-256)
 # Outputs: results/judges/<model>-english-v1/
 # Keys:    OPENROUTER_API_KEY, MAMMOTH_API_KEY, SARVAM_API_KEY, LAYA_API_KEY
 #          (Laya is self-hosted: start laya-serve on port 8012 first)

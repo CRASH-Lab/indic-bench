@@ -1,0 +1,789 @@
+{
+  "status": "completed",
+  "model": "~typesafe/jev-latest",
+  "judge_prompt": "prompts/judge_v3.md",
+  "judge_prompt_sha256": "1bd44ca298e8c7d89a296a2d6720842c5c9007239463193c6a562cab3fdf8b7f",
+  "rubric_path": "Rubrics/D-086-rubric-granular.json",
+  "samples": 3,
+  "summary_csv_path": "results/judges/all-ten-english-v1/judge_results.csv",
+  "completed": 18,
+  "skipped": [],
+  "failures": [],
+  "results": [
+    {
+      "job": "D-086/gemini-3.1-pro/bengali",
+      "transcript_path": "D-086/gemini-3.1-pro/bengali/D-086_1_english.json",
+      "scores": {
+        "R1": 61.3636,
+        "R2": 100,
+        "R3": 51.8519,
+        "overall": 71.0718
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 1,
+        "rank_votes": {
+          "0": 0,
+          "1": 3,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28380,
+        "completion_tokens": 3093,
+        "total_tokens": 31473,
+        "estimated_cost": 0.00119196
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/bengali/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a"
+      ]
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/kannada",
+      "transcript_path": "D-086/gemini-3.1-pro/kannada/D-086_2_english.json",
+      "scores": {
+        "R1": 29.5455,
+        "R2": 0,
+        "R3": 37.037,
+        "overall": 22.1942
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 27105,
+        "completion_tokens": 3093,
+        "total_tokens": 30198,
+        "estimated_cost": 0.00113841
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/kannada/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_004b"
+      ]
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/bengali",
+      "transcript_path": "D-086/gpt-5.6-sol/bengali/D-086_1_english.json",
+      "scores": {
+        "R1": 54.5455,
+        "R2": 0,
+        "R3": 51.8519,
+        "overall": 35.4658
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 31518,
+        "completion_tokens": 3093,
+        "total_tokens": 34611,
+        "estimated_cost": 0.00132376
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/bengali/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a"
+      ]
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/kannada",
+      "transcript_path": "D-086/gpt-5.6-sol/kannada/D-086_1_english.json",
+      "scores": {
+        "R1": 43.1818,
+        "R2": 0,
+        "R3": 55.5556,
+        "overall": 32.9125
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 30759,
+        "completion_tokens": 3093,
+        "total_tokens": 33852,
+        "estimated_cost": 0.00129188
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/kannada/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a",
+        "R1_002b"
+      ]
+    },
+    {
+      "job": "D-086/sarvam-105b/bengali",
+      "transcript_path": "D-086/sarvam-105b/bengali/D-086_1_english.json",
+      "scores": {
+        "R1": 27.2727,
+        "R2": 0,
+        "R3": 25.9259,
+        "overall": 17.7329
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28353,
+        "completion_tokens": 3093,
+        "total_tokens": 31446,
+        "estimated_cost": 0.00119083
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/bengali/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": []
+    },
+    {
+      "job": "D-086/sarvam-105b/kannada",
+      "transcript_path": "D-086/sarvam-105b/kannada/D-086_1_english.json",
+      "scores": {
+        "R1": 29.5455,
+        "R2": 0,
+        "R3": 29.6296,
+        "overall": 19.725
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 29172,
+        "completion_tokens": 3093,
+        "total_tokens": 32265,
+        "estimated_cost": 0.00122522
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/kannada/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_003b"
+      ]
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/english",
+      "transcript_path": "D-086/gemini-3.1-pro/english/D-086_1.json",
+      "scores": {
+        "R1": 45.4545,
+        "R2": 100,
+        "R3": 59.2593,
+        "overall": 68.2379
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 1,
+        "rank_votes": {
+          "0": 0,
+          "1": 3,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28245,
+        "completion_tokens": 3093,
+        "total_tokens": 31338,
+        "estimated_cost": 0.00118629
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/english/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a",
+        "R1_002b"
+      ]
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/malayalam",
+      "transcript_path": "D-086/gemini-3.1-pro/malayalam/D-086_2_english.json",
+      "scores": {
+        "R1": 29.5455,
+        "R2": 0,
+        "R3": 44.4444,
+        "overall": 24.6633
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 27660,
+        "completion_tokens": 3093,
+        "total_tokens": 30753,
+        "estimated_cost": 0.00116172
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/malayalam/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_003b",
+        "R1_004b"
+      ]
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/english",
+      "transcript_path": "D-086/gpt-5.6-sol/english/D-086_1.json",
+      "scores": {
+        "R1": 56.8182,
+        "R2": 0,
+        "R3": 59.2593,
+        "overall": 38.6925
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 32859,
+        "completion_tokens": 3093,
+        "total_tokens": 35952,
+        "estimated_cost": 0.00138008
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/english/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": []
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/malayalam",
+      "transcript_path": "D-086/gpt-5.6-sol/malayalam/D-086_1_english.json",
+      "scores": {
+        "R1": 45.4545,
+        "R2": 0,
+        "R3": 59.2593,
+        "overall": 34.9046
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 30411,
+        "completion_tokens": 3093,
+        "total_tokens": 33504,
+        "estimated_cost": 0.00127726
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/malayalam/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a",
+        "R3_005"
+      ]
+    },
+    {
+      "job": "D-086/sarvam-105b/english",
+      "transcript_path": "D-086/sarvam-105b/english/D-086_1.json",
+      "scores": {
+        "R1": 40.9091,
+        "R2": 0,
+        "R3": 33.3333,
+        "overall": 24.7475
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 30162,
+        "completion_tokens": 3093,
+        "total_tokens": 33255,
+        "estimated_cost": 0.0012668
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/english/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_003b"
+      ]
+    },
+    {
+      "job": "D-086/sarvam-105b/malayalam",
+      "transcript_path": "D-086/sarvam-105b/malayalam/D-086_1_english.json",
+      "scores": {
+        "R1": 38.6364,
+        "R2": 0,
+        "R3": 33.3333,
+        "overall": 23.9899
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28014,
+        "completion_tokens": 3093,
+        "total_tokens": 31107,
+        "estimated_cost": 0.00117659
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/malayalam/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_002a",
+        "R1_004b"
+      ]
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/hindi",
+      "transcript_path": "D-086/gemini-3.1-pro/hindi/D-086_2_english.json",
+      "scores": {
+        "R1": 47.7273,
+        "R2": 0,
+        "R3": 37.037,
+        "overall": 28.2548
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28599,
+        "completion_tokens": 3093,
+        "total_tokens": 31692,
+        "estimated_cost": 0.00120116
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/hindi/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R3_005"
+      ]
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/tamil",
+      "transcript_path": "D-086/gemini-3.1-pro/tamil/D-086_2_english.json",
+      "scores": {
+        "R1": 38.6364,
+        "R2": 100,
+        "R3": 59.2593,
+        "overall": 65.9652
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 1,
+        "rank_votes": {
+          "0": 0,
+          "1": 3,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 27750,
+        "completion_tokens": 3093,
+        "total_tokens": 30843,
+        "estimated_cost": 0.0011655
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gemini-3.1-pro/tamil/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_003b",
+        "R1_004b",
+        "R3_002",
+        "R3_007"
+      ]
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/hindi",
+      "transcript_path": "D-086/gpt-5.6-sol/hindi/D-086_1_english.json",
+      "scores": {
+        "R1": 45.4545,
+        "R2": 0,
+        "R3": 55.5556,
+        "overall": 33.67
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 30075,
+        "completion_tokens": 3093,
+        "total_tokens": 33168,
+        "estimated_cost": 0.00126315
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/hindi/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": []
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/tamil",
+      "transcript_path": "D-086/gpt-5.6-sol/tamil/D-086_1_english.json",
+      "scores": {
+        "R1": 54.5455,
+        "R2": 0,
+        "R3": 59.2593,
+        "overall": 37.9349
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 30579,
+        "completion_tokens": 3093,
+        "total_tokens": 33672,
+        "estimated_cost": 0.00128432
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/gpt-5.6-sol/tamil/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": []
+    },
+    {
+      "job": "D-086/sarvam-105b/hindi",
+      "transcript_path": "D-086/sarvam-105b/hindi/D-086_1_english.json",
+      "scores": {
+        "R1": 34.0909,
+        "R2": 0,
+        "R3": 25.9259,
+        "overall": 20.0056
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 28215,
+        "completion_tokens": 3093,
+        "total_tokens": 31308,
+        "estimated_cost": 0.00118503
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/hindi/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_003b"
+      ]
+    },
+    {
+      "job": "D-086/sarvam-105b/tamil",
+      "transcript_path": "D-086/sarvam-105b/tamil/D-086_2_english.json",
+      "scores": {
+        "R1": 27.2727,
+        "R2": 0,
+        "R3": 29.6296,
+        "overall": 18.9674
+      },
+      "R2_match": {
+        "matched_diagnosis": null,
+        "rank": 0,
+        "rank_votes": {
+          "0": 3,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "consensus": {
+        "samples_requested": 3,
+        "samples_completed": 3,
+        "majority_threshold": 2,
+        "sample_seeds": [],
+        "rubric_rule": "strict_majority",
+        "diagnosis_tie_breaker": "lowest_score"
+      },
+      "usage": {
+        "calls": 18,
+        "retries": 0,
+        "prompt_tokens": 29049,
+        "completion_tokens": 3093,
+        "total_tokens": 32142,
+        "estimated_cost": 0.00122006
+      },
+      "output_path": "results/judges/all-ten-english-v1/D-086/sarvam-105b/tamil/D-086_judge_1.json",
+      "summary_csv_error": null,
+      "borderline_rubrics": [
+        "R1_004a"
+      ]
+    }
+  ],
+  "workers": 3
+}

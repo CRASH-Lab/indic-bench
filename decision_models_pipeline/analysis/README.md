@@ -4,7 +4,8 @@ Each folder holds the script for one graph or table. Run every script from the
 repository root, after `pip install -e ".[analysis]"`.
 
 **Data.** The scripts read the physician ground truth (`data/physician_labels.csv`)
-and the judge run folders (`results/judges/`), both in this repository.
+and the judge run folders (`results/judges/`, rubric and transcript text removed),
+both in this repository.
 `python scripts/run_04_tables.py` runs every script that works from these files.
 Two need files that are **not** in this repository, and run only when you place them
 at the paths below:

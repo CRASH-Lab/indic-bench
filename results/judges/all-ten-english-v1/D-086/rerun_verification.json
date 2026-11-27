@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "reports": 18,
+  "samples_per_report": 3,
+  "failures": 0,
+  "shared_csv_rows": 180,
+  "estimated_reported_cost": 0.02213002,
+  "rubric_sha256": "c289d6b3d10a91400460d6c6e804911196b942f3fd01c36f138dad0642029e6f"
+}

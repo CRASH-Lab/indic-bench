@@ -1,9 +1,10 @@
 Indic Bench study data (data/ and results/)
 Copyright (c) 2026 CRASH Lab, Koita Centre for Digital Health, Ashoka University
 
-The patient cases, rubrics, physician labels, transcripts and judge outputs in
-data/ and results/ are licensed under the Creative Commons Attribution 4.0
-International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+The physician labels and judge outputs released in data/ and results/ are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+The study's transcripts, rubrics and patient cases are not released.
 The code in this repository is licensed separately under the MIT License (../LICENSE).
 
 Attribution 4.0 International

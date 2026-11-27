@@ -3,14 +3,15 @@
 # translate non-English ones into English, and score each with the default LLM judge.
 #
 # Inputs:  data/cases/<case>/patient_<language>.json, data/cases/<case>/rubric.json
+#          (a local folder that git ignores; the study's cases are not released)
 #          config/batch_models.yaml (Doctor models), config/models.yaml
 # Outputs: outputs/<case>/<doctor>/<language>/<case>_1.json (+ _english.json, judge report)
 # Keys:    GEMINI_API_KEY, OPENROUTER_API_KEY, SARVAM_API_KEY  (see .env.example)
 # Cost:    LIVE API CALLS. The study recorded ~US$20 for 10 cases (lower bound:
 #          some calls had no price); budget at least ~US$2 per case.
 #
-# The study's transcripts are already in results/transcripts/; you only need this
-# step to generate new ones. Restartable: finished jobs are skipped.
+# The study's judge outputs are in results/judges/. Use this step to generate new
+# transcripts. Restartable: finished jobs are skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

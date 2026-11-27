@@ -1,0 +1,28 @@
+{
+  "transcripts": 180,
+  "model": {
+    "provider": "openrouter",
+    "name": "deepseek/deepseek-v4-flash",
+    "temperature": 0.0,
+    "provider_order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "thinking_level": null
+  },
+  "cost_usd": 0.270686,
+  "cost_usd_per_transcript": 0.001504,
+  "calls": 603,
+  "retries": 63,
+  "prompt_tokens": 2731092,
+  "completion_tokens": 1029146,
+  "reasoning_tokens": 0,
+  "latency_seconds": {
+    "total": 18715.17,
+    "mean_per_transcript": 103.97,
+    "median_per_transcript": 93.96,
+    "p95_per_transcript": 191.52,
+    "max_per_transcript": 294.71,
+    "mean_per_call": 31.04
+  }
+}

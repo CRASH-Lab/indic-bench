@@ -1,98 +1,102 @@
-# Indic Bench data: datasheet
+# Indic Bench released scores: datasheet
 
-Version 1.0 (release-prep, November 2026). License: [CC BY 4.0](LICENSE).
+Version 1.0 (November 2026). License: [CC BY 4.0](LICENSE).
 
-All patient cases are **synthetic clinical vignettes**. They describe invented
-patients and contain no real patient data. Any personal names in them are
-invented persona names.
+## What is and is not released
 
-## Contents
+As stated in the paper, **the conversation transcripts, rubrics and patient cases are
+not publicly released, to prevent future model contamination.** This repository
+releases only the scores behind the paper's numbers:
 
 ```text
 data/
-  cases/<case_id>/
-    rubric.json              scoring rubric (R1 history, R2 diagnosis, R3 management)
-    patient_<language>.json  patient case in English, Bengali, Hindi, Kannada, Malayalam, Tamil
-  physician_labels.csv       physician grade for every rubric item of every transcript
-  LICENSE                    CC BY 4.0
+  physician_labels.csv     physician reference grade for every rubric evaluation
+  LICENSE                  CC BY 4.0
+results/judges/<run>/      each judge's decisions, probabilities, usage, cost and latency
 ```
 
-The transcripts and judge outputs built from these files are in
-[`../results/`](../results/README.md).
+[`../results/README.md`](../results/README.md) describes the judge outputs. Rubric
+item text, the LLM judges' verbatim quotes from the transcripts, and the Doctor
+models' diagnosis strings have been removed from them. Rubric items are identified
+only by ID (for example `R1_001`).
 
 ## Composition
 
-10 cases. Each is a rare or tropical disease, with a single target diagnosis:
+10 rare diseases endemic to India, each with 18 conversations (3 AI doctors × 6
+languages), giving 180 conversations and 8,496 rubric evaluations (paper Table S1):
 
-| Case | Diagnosis | R1 items | R3 items | Patient files |
-|---|---|---|---|---|
-| D-006 | Handigodu disease | 30 | 14 | 6 languages |
-| D-009 | Classic megalencephalic leukoencephalopathy with subcortical cysts | 33 | 24 | 6 languages |
-| D-015 | Nasal rhinosporidiosis | 19 | 15 | 6 languages |
-| D-047 | Classic myotonic dystrophy type 1 | 30 | 25 | 6 languages |
-| D-050 | Late-onset Pompe disease | 20 | 18 | 6 languages |
-| D-068 | Duchenne muscular dystrophy | 32 | 19 | TBD: owner to add |
-| D-071 | Friedreich ataxia | 28 | 17 | TBD: owner to add |
-| D-076 | Classic isovaleric acidemia | 24 | 24 | TBD: owner to add |
-| D-086 | Phenylketonuria (phenylalanine hydroxylase deficiency) | 25 | 19 | TBD: owner to add |
-| D-100 | Papillon-Lefèvre syndrome | 29 | 17 | TBD: owner to add |
+| Case | Disease | History-taking items | Diagnosis items | Management items | Evaluations |
+|---|---|---|---|---|---|
+| D-006 | Handigodu disease | 30 | 1 | 14 | 810 |
+| D-009 | Classic megalencephalic leukoencephalopathy with subcortical cysts | 33 | 1 | 24 | 1,044 |
+| D-015 | Nasal rhinosporidiosis | 19 | 1 | 15 | 630 |
+| D-047 | Classic myotonic dystrophy type 1 | 30 | 1 | 25 | 1,008 |
+| D-050 | Late-onset Pompe disease | 20 | 1 | 18 | 702 |
+| D-068 | Duchenne muscular dystrophy | 32 | 1 | 19 | 936 |
+| D-071 | Friedreich ataxia | 28 | 1 | 17 | 828 |
+| D-076 | Classic isovaleric acidemia | 24 | 1 | 24 | 882 |
+| D-086 | Phenylketonuria | 25 | 1 | 19 | 810 |
+| D-100 | Papillon–Lefèvre syndrome | 29 | 1 | 17 | 846 |
+| **Total** | | 270 | 10 | 192 | **8,496** |
 
-- **Patient case** (`patient_<language>.json`): the patient's age, sex and region, an
-  opening complaint, and `reveal_if_asked` facts grouped by topic. The Patient LLM
-  sees only this file. The format is described in the [pipeline docs](../docs/pipeline.md#input-formats).
-- **Rubric** (`rubric.json`): R1 and R3 items carry a weight of 2, 1 or −2 (unsafe
-  advice). R2 scores 100/80/60/40/20 for the correct diagnosis at rank 1–5, or 0 if
-  it is absent. These are the granular rubrics the judges in `results/judges/` were
-  scored against (SHA-256 recorded in each run's `input_manifest.json`).
-- **Physician labels** (`physician_labels.csv`): 8,496 rows, one per rubric item for
-  each of the 180 English transcripts (10 cases × 3 Doctor models × 6 consultation
-  languages, judged on the English translation). Columns: `CaseID`, `Model` (Doctor
-  model), `Language` (consultation language), `RubricID`, `Weight`, `JevScore` and
-  `JevScore-y/n` (Jev's decision), `PhysicianScore` and `PhysicianScore-y/n` (the
-  physician ground truth), and `Mismatch` (1 if Jev and the physician disagree).
+**`physician_labels.csv`** has one row per rubric evaluation, with these columns:
+
+| Column | Meaning |
+|---|---|
+| `CaseID` | case, e.g. `D-006` |
+| `Model` | AI doctor: `gemini-3.1-pro`, `gpt-5.6-sol` or `sarvam-105b` |
+| `Language` | language of the conversation (judged on its English translation) |
+| `RubricID` | rubric item, e.g. `R1_1a` (history taking), `R2` (diagnosis), `R3_2b` (management) |
+| `Weight` | item weight: 2 or 1, or −2 for unsafe management advice. Blank for `R2`, whose score is on the 0–100 diagnosis scale |
+| `JevScore`, `JevScore-y/n` | Jev 1.14's awarded score and Yes/No decision |
+| `PhysicianScore`, `PhysicianScore-y/n` | the reference standard's awarded score and Yes/No decision |
+| `Mismatch` | 1 if Jev and the reference standard disagree |
 
 ## Creation
 
-- **Cases and rubrics:** TBD: owner to confirm who wrote the vignettes and rubrics,
-  and from which sources (e.g. clinical literature, WHO guidance).
-- **Translation of patient cases:** TBD: owner to confirm the method (human,
-  machine, or machine with human review) for the five non-English patient files.
-- **Transcripts:** generated with `indic_bench.main batch-run`. The Doctor models
-  were Gemini 3.1 Pro (preview), GPT-5.6 Sol and Sarvam 105B, and the Patient was
-  Gemini 3.7 Flash. Gemini 3.7 Flash also translated non-English transcripts into English.
-- **Clinician review:** physicians graded every rubric item of the 180 English
-  transcripts. TBD: owner to confirm the number of physicians, their specialty
-  and experience, and how disagreements were resolved.
+- **Conversations.** Each conversation is between an AI doctor (Gemini 3.1 Pro, GPT-5.6
+  Sol or Sarvam 105B) and a simulated patient (Gemini 3.7 Flash). The patient answers
+  from a JSON case file. The doctor asks up to 19 questions, one at a time, then gives
+  its top five differential diagnoses and a management plan. Neither model knows the
+  diagnosis. Conversations in the five Indian languages were translated into English
+  (Gemini 3.7 Flash) before grading.
+- **Rubrics.** For each disease, two physicians created and vetted the rubrics. History
+  taking is scored from the doctor's questions (weights 2 or 1). Diagnosis is scored
+  100/80/60/40/20 by the rank of the correct diagnosis, but for this comparison it is
+  credited if the diagnosis appears anywhere in the top five. Management items weigh
+  2, 1 or −2.
+- **Reference standard.** One physician and two medical students graded the English
+  transcripts against the same rubrics. Their agreed grade is the reference standard.
+- **Source benchmark.** This 10-disease sample comes from a larger benchmark under
+  development: 50 rare diseases × 6 languages × 3 AI doctors = 900 conversations.
 
 ## Privacy
 
-The cases are synthetic, and no real patient records were used. An automated scan
-of `data/` and `results/` found no phone numbers, email addresses, ID numbers
-(Aadhaar/MRN/UHID), exact dates of birth or addresses. Machine-specific file paths
-in the run manifests were rewritten to repository-relative paths before release.
-Physician labels are released as scores only, without grader names.
+All patients are simulated. No real patient data was used. The released files contain
+only IDs, weights, scores, probabilities, token counts, costs and latencies. Graders
+are not named.
 
 ## Intended use
 
-- Benchmarking LLM judges and decision models against physician rubric grading.
-- Studying history taking, diagnosis and management by LLM doctors across Indian languages.
+- Reproducing and extending the paper's comparison of judges against physician grading.
+- Studying judge calibration and agreement (decision-model probabilities are included).
 
-**Not for clinical use.** The cases, rubrics and model outputs are research
-material and must not be used to diagnose or treat patients.
+**Not for clinical use.**
 
 ## Limitations
 
-- Only 10 cases, all rare or tropical diseases, so results may not carry over to
-  common presentations.
-- Judges were scored on English translations of the non-English consultations, so
-  translation errors can affect scores.
-- Physician labels come from the graders named above (TBD), and inter-rater
-  agreement is TBD: owner to confirm.
-- Patient files for D-068, D-071, D-076, D-086 and D-100 are not yet included
-  (their rubrics, transcripts and labels are).
+These are stated in the paper:
+- The conversations are simulated, which limits generalisability to real consultations.
+- Inter-rater variability could not be measured, because one physician and two medical
+  students produced a single agreed grade.
+- Judges graded English translations, so they were not tested on Indian-language text.
+- The LLM judges ran at their default settings.
+- Jev 1.14 is proprietary and may change between versions.
+- No penalty (−2) item was triggered in this sample, so detection of harmful advice was
+  not tested.
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 2026-11 | First public release: 10 physician-reviewed cases |
+| 1.0 | 2026-11 | First public release: physician labels and judge outputs for 10 cases |

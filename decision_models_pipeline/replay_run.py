@@ -50,19 +50,22 @@ def _rel(path: Path) -> str:
 
 
 def _jobs(source_run: Path, inputs_dir: Path, output_root: Path,
-          cases_dir: Path = DEFAULT_CASES) -> list[dict]:
+          cases_dir: Path = DEFAULT_CASES, verify: bool = True) -> list[dict]:
+    """The reference run's jobs. ``verify=False`` lists them without reading the
+    transcripts and rubrics (they are not distributed with the public repository)."""
+
     jobs = []
     for manifest_path in sorted(source_run.glob("D-*/input_manifest.json")):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         case_id = manifest["case_id"]
         rubric = cases_dir / case_id / "rubric.json"
-        if _sha256(rubric) != manifest["rubric_sha256"]:
+        if verify and _sha256(rubric) != manifest["rubric_sha256"]:
             raise ValueError(f"{rubric} differs from the rubric used in {source_run.name}")
         for job in manifest["jobs"]:
             _, model, language = job["job"].split("/")
             name = job["transcript"].replace("\\", "/").rsplit("/", 1)[-1]  # any OS separator
             transcript = inputs_dir / case_id / model / language / name
-            if _sha256(transcript) != job["sha256"]:
+            if verify and _sha256(transcript) != job["sha256"]:
                 raise ValueError(f"{transcript} differs from the transcript used in {source_run.name}")
             jobs.append({"label": job["job"], "case_id": case_id, "transcript": transcript,
                          "rubric": rubric, "output_dir": output_root / case_id / model / language})

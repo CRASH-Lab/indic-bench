@@ -46,8 +46,7 @@ def test_registry_lists_every_decision_model_with_its_endpoint() -> None:
 
 def test_registry_run_dirs_match_the_recorded_runs() -> None:
     # Each replayed run recorded the model it used; the registry must agree.
-    # Run outputs are not part of the repository, so this only checks runs
-    # present locally.
+    # Only runs present in results/judges/ are checked.
     models = [m for m in load_registry().models if (m.run_dir / "input_manifest.json").is_file()]
     if not models:
         pytest.skip("no recorded decision-model runs in this checkout")

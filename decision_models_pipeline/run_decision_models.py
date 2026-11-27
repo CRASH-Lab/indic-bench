@@ -135,7 +135,7 @@ def analysis_command(m: DecisionModel, registry: Registry) -> tuple[list[str], P
 def progress(run_dir: Path, registry: Registry) -> tuple[int, int]:
     """(transcripts with a report, transcripts expected) for one run folder."""
 
-    jobs = _jobs(registry.source_run, registry.inputs_dir, run_dir, registry.cases_dir)
+    jobs = _jobs(registry.source_run, registry.inputs_dir, run_dir, registry.cases_dir, verify=False)
     done = sum(1 for j in jobs if any(j["output_dir"].glob(f"{j['case_id']}_judge_*.json")))
     return done, len(jobs)
 

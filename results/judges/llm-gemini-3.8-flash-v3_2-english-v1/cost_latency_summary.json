@@ -1,0 +1,26 @@
+{
+  "transcripts": 180,
+  "model": {
+    "provider": "gemini",
+    "name": "gemini-3.8-flash",
+    "temperature": 0.0,
+    "provider_order": null,
+    "allow_fallbacks": true,
+    "thinking_level": null
+  },
+  "cost_usd": 15.004414,
+  "cost_usd_per_transcript": 0.083358,
+  "calls": 550,
+  "retries": 10,
+  "prompt_tokens": 2615280,
+  "completion_tokens": 3478121,
+  "reasoning_tokens": 2372541,
+  "latency_seconds": {
+    "total": 26725.69,
+    "mean_per_transcript": 148.48,
+    "median_per_transcript": 129.79,
+    "p95_per_transcript": 257.38,
+    "max_per_transcript": 604.51,
+    "mean_per_call": 48.59
+  }
+}

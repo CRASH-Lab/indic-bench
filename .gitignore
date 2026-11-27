@@ -69,3 +69,8 @@ venv/
 # Release-prep working notes
 AGENT_RELEASE_FIX.md
 _template/
+
+# Study transcripts, rubrics and patient cases are not released (paper: prevents
+# model contamination). Keep local copies here; they must never be committed.
+data/cases/
+results/transcripts/

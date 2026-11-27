@@ -10,6 +10,10 @@ For decision models, `decision_models_pipeline/mapping.py` splits its `R1 phase`
 rules and worked examples are the same for every judge. A test checks that these
 inputs are byte-identical to the ones the decision models received in the study.
 
+> **Inputs.** The study's transcripts and rubrics are not released. The examples use
+> transcripts you generate yourself (`outputs/`, see [pipeline.md](pipeline.md)) and
+> rubrics in `data/cases/<case>/rubric.json`, a local folder that git ignores.
+
 > **Live API calls.** Every command on this page except `--dry-run` calls paid APIs.
 > Study cost for all 180 transcripts: Gemini 3.8 Flash ~US$15.00, DeepSeek V4 Flash
 > ~US$0.27, and US$0.08–0.72 per decision model.
@@ -18,7 +22,7 @@ inputs are byte-identical to the ones the decision models received in the study.
 
 ```bash
 python -m indic_bench.main judge \
-  --transcript results/transcripts/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
+  --transcript outputs/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
   --rubric data/cases/D-006/rubric.json \
   --judge-config config/llm_judge_gemini-3.8-flash.yaml \
   --output-dir outputs/judgments
@@ -48,17 +52,17 @@ each phase sees only its own evidence:
 Each transcript is scored 3 times, and each rubric takes the majority verdict.
 
 ```bash
-# Print exactly what the model would receive, without calling the API (free)
-python -m decision_models_pipeline.run_judge --case-dir results/transcripts/D-006 \
+# Print exactly what the model would receive, without calling the API (free; needs a transcript)
+python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 \
   --rubric data/cases/D-006/rubric.json --dry-run
 
 # One transcript (live)
 python -m decision_models_pipeline.run_judge \
-  --transcript results/transcripts/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
+  --transcript outputs/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
   --rubric data/cases/D-006/rubric.json
 
 # Every Doctor model × language of a case (live; English translations by default)
-python -m decision_models_pipeline.run_judge --case-dir results/transcripts/D-006 \
+python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 \
   --rubric data/cases/D-006/rubric.json
 ```
 
@@ -69,7 +73,7 @@ every model in the study:
 
 | Model | Model ID | Endpoint |
 |---|---|---|
-| Jev | `~typesafe/jev-latest` | OpenRouter |
+| Jev 1.14 | `typesafe/jev-1.14` (the study's runs called `~typesafe/jev-latest`) | OpenRouter |
 | Clef | `cloudflare/clef` | OpenRouter |
 | Drex Max | `nace-ai/drex-max` | OpenRouter |
 | GPT-6 Luna | `openai/gpt-6-luna-decisions` | OpenRouter |
@@ -91,7 +95,8 @@ python -m decision_models_pipeline.run_decision_models --stages analyse sheet  #
 python -m decision_models_pipeline.run_decision_models --models SarvamPrism    # one model (live)
 ```
 
-The committed runs in `results/judges/` are complete, so the judge stage skips them.
-To re-judge from scratch, pass a new `--output-root` to `replay_run` or
-`replay_llm_judge`. More detail is in
+Re-judging the study's inputs needs the unreleased transcripts and rubrics (in
+`results/transcripts/` and `data/cases/`, which git ignores). Every input is checked
+against the SHA-256 in `results/judges/all-ten-english-v1`. `--list` and the
+`analyse`/`sheet` stages need only the committed judge outputs. More detail is in
 [`decision_models_pipeline/README.md`](../decision_models_pipeline/README.md).

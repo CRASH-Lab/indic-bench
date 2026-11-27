@@ -1,7 +1,8 @@
 # decision_models_pipeline
 
 Scores saved Indic Bench transcripts with system-one decision models through a
-Decisions API. The default model is Jev (`~typesafe/jev-latest`) on OpenRouter. Each
+Decisions API. The default model is Jev 1.14 (`typesafe/jev-1.14`) on OpenRouter. The study's recorded
+runs called the rolling alias `~typesafe/jev-latest`. Each
 run writes the same `JudgeOutput` JSON as the LLM judge, plus a row in a summary CSV.
 
 ## How a transcript is scored
@@ -31,14 +32,14 @@ Set `OPENROUTER_API_KEY` (or `JEV_API_KEY`) in `.env`, then run from the reposit
 ```bash
 # One transcript
 python -m decision_models_pipeline.run_judge \
-  --transcript results/transcripts/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
+  --transcript outputs/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
   --rubric data/cases/D-006/rubric.json
 
 # Every Doctor model × language of a case (folder layout: <model>/<language>/)
-python -m decision_models_pipeline.run_judge --case-dir results/transcripts/D-006 --rubric data/cases/D-006/rubric.json
+python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 --rubric data/cases/D-006/rubric.json
 
 # Print each phase's state and questions without calling the API
-python -m decision_models_pipeline.run_judge --case-dir results/transcripts/D-006 --rubric data/cases/D-006/rubric.json --dry-run
+python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 --rubric data/cases/D-006/rubric.json --dry-run
 ```
 
 Reports go to `decision_models_pipeline/outputs/<case>/<model>/<language>/<case>_judge_N.json`,
@@ -85,10 +86,12 @@ python -m decision_models_pipeline.run_decision_models --stages analyse sheet # 
 `replay_llm_judge.py` re-scores the same inputs with an LLM judge config, for example
 `--judge-config config/llm_judge_gemini-3.8-flash.yaml`.
 
-These commands use the study data in this repository: the reference run and every
-judge run in `results/judges/`, the transcripts in `results/transcripts/`, the rubrics
-in `data/cases/` and the physician ground truth in `data/physician_labels.csv`. The
-committed runs are complete, so the judge stage skips them.
+`--list` and the `analyse` and `sheet` stages use only files in this repository: the
+judge runs in `results/judges/` (text removed) and the physician labels in
+`data/physician_labels.csv`. The `judge` stage re-scores the study's transcripts and
+rubrics, which are not released. It expects them in `results/transcripts/` and
+`data/cases/<case>/rubric.json` (local folders that git ignores) and checks each one
+by SHA-256.
 
 ## Files
 

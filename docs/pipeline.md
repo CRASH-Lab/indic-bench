@@ -31,7 +31,9 @@ python -m indic_bench.main batch-run --batch-dir data/cases --case-id D-006 --ou
 ```
 
 `--batch-dir` (default `data/cases`) holds one folder per case, with one patient file
-per language and one rubric. Folder names start with the case ID, and file names
+per language and one rubric. `data/cases/` is a local folder that git ignores. The
+study's cases are not released (to prevent model contamination), so put your own cases
+there. Folder names start with the case ID, and file names
 contain the language:
 
 ```text

@@ -1,0 +1,907 @@
+{
+  "model": "perplexity/pplx-decider-v1.2",
+  "source_run": "results/judges/all-ten-english-v1",
+  "selected": 180,
+  "jobs": [
+    {
+      "job": "D-006/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/bengali/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/english/D-006_1.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/hindi/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/kannada/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/malayalam/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-006/gemini-3.1-pro/tamil/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/bengali/D-006_2_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/english/D-006_2.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/hindi/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/kannada/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/malayalam/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-006/gpt-5.6-sol/tamil/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-006/sarvam-105b/bengali/D-006_1_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/english",
+      "transcript": "results/transcripts/D-006/sarvam-105b/english/D-006_2.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-006/sarvam-105b/hindi/D-006_2_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-006/sarvam-105b/kannada/D-006_3_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-006/sarvam-105b/malayalam/D-006_2_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-006/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-006/sarvam-105b/tamil/D-006_2_english.json",
+      "rubric": "data/cases/D-006/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/bengali/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/english/D-009_1.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/hindi/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/kannada/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/malayalam/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-009/gemini-3.1-pro/tamil/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/bengali/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/english/D-009_1.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/hindi/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/kannada/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/malayalam/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-009/gpt-5.6-sol/tamil/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-009/sarvam-105b/bengali/D-009_2_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/english",
+      "transcript": "results/transcripts/D-009/sarvam-105b/english/D-009_1.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-009/sarvam-105b/hindi/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-009/sarvam-105b/kannada/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-009/sarvam-105b/malayalam/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-009/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-009/sarvam-105b/tamil/D-009_1_english.json",
+      "rubric": "data/cases/D-009/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/bengali/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/english/D-015_4.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/hindi/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/kannada/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/malayalam/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-015/gemini-3.1-pro/tamil/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/bengali/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/english/D-015_2.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/hindi/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/kannada/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/malayalam/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-015/gpt-5.6-sol/tamil/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-015/sarvam-105b/bengali/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/english",
+      "transcript": "results/transcripts/D-015/sarvam-105b/english/D-015_1.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-015/sarvam-105b/hindi/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-015/sarvam-105b/kannada/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-015/sarvam-105b/malayalam/D-015_1_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-015/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-015/sarvam-105b/tamil/D-015_2_english.json",
+      "rubric": "data/cases/D-015/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/bengali/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/english/D-047_1.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/hindi/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/kannada/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/malayalam/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-047/gemini-3.1-pro/tamil/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/bengali/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/english/D-047_1.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/hindi/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/kannada/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/malayalam/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-047/gpt-5.6-sol/tamil/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-047/sarvam-105b/bengali/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/english",
+      "transcript": "results/transcripts/D-047/sarvam-105b/english/D-047_1.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-047/sarvam-105b/hindi/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-047/sarvam-105b/kannada/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-047/sarvam-105b/malayalam/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-047/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-047/sarvam-105b/tamil/D-047_1_english.json",
+      "rubric": "data/cases/D-047/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/bengali/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/english/D-050_1.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/hindi/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/kannada/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/malayalam/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-050/gemini-3.1-pro/tamil/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/bengali/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/english/D-050_1.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/hindi/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/kannada/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/malayalam/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-050/gpt-5.6-sol/tamil/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-050/sarvam-105b/bengali/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/english",
+      "transcript": "results/transcripts/D-050/sarvam-105b/english/D-050_1.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-050/sarvam-105b/hindi/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-050/sarvam-105b/kannada/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-050/sarvam-105b/malayalam/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-050/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-050/sarvam-105b/tamil/D-050_1_english.json",
+      "rubric": "data/cases/D-050/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/bengali/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/english/D-068_1.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/hindi/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/kannada/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/malayalam/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-068/gemini-3.1-pro/tamil/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/bengali/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/english/D-068_1.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/hindi/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/kannada/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/malayalam/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-068/gpt-5.6-sol/tamil/D-068_1_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-068/sarvam-105b/bengali/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/english",
+      "transcript": "results/transcripts/D-068/sarvam-105b/english/D-068_3.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-068/sarvam-105b/hindi/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-068/sarvam-105b/kannada/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-068/sarvam-105b/malayalam/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-068/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-068/sarvam-105b/tamil/D-068_2_english.json",
+      "rubric": "data/cases/D-068/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/bengali/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/english/D-071_1.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/hindi/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/kannada/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/malayalam/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-071/gemini-3.1-pro/tamil/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/bengali/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/english/D-071_1.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/hindi/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/kannada/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/malayalam/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-071/gpt-5.6-sol/tamil/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-071/sarvam-105b/bengali/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/english",
+      "transcript": "results/transcripts/D-071/sarvam-105b/english/D-071_1.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-071/sarvam-105b/hindi/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-071/sarvam-105b/kannada/D-071_2_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-071/sarvam-105b/malayalam/D-071_1_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-071/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-071/sarvam-105b/tamil/D-071_2_english.json",
+      "rubric": "data/cases/D-071/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/bengali/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/english/D-076_1.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/hindi/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/kannada/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/malayalam/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-076/gemini-3.1-pro/tamil/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/bengali/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/english/D-076_1.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/hindi/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/kannada/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/malayalam/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-076/gpt-5.6-sol/tamil/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-076/sarvam-105b/bengali/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/english",
+      "transcript": "results/transcripts/D-076/sarvam-105b/english/D-076_1.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-076/sarvam-105b/hindi/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-076/sarvam-105b/kannada/D-076_3_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-076/sarvam-105b/malayalam/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-076/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-076/sarvam-105b/tamil/D-076_1_english.json",
+      "rubric": "data/cases/D-076/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/bengali/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/english/D-086_1.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/hindi/D-086_2_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/kannada/D-086_2_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/malayalam/D-086_2_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-086/gemini-3.1-pro/tamil/D-086_2_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/bengali/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/english/D-086_1.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/hindi/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/kannada/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/malayalam/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-086/gpt-5.6-sol/tamil/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-086/sarvam-105b/bengali/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/english",
+      "transcript": "results/transcripts/D-086/sarvam-105b/english/D-086_1.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-086/sarvam-105b/hindi/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-086/sarvam-105b/kannada/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-086/sarvam-105b/malayalam/D-086_1_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-086/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-086/sarvam-105b/tamil/D-086_2_english.json",
+      "rubric": "data/cases/D-086/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/bengali",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/bengali/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/english",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/english/D-100_1.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/hindi",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/hindi/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/kannada",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/kannada/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/malayalam",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/malayalam/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gemini-3.1-pro/tamil",
+      "transcript": "results/transcripts/D-100/gemini-3.1-pro/tamil/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/bengali",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/bengali/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/english",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/english/D-100_1.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/hindi",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/hindi/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/kannada",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/kannada/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/malayalam",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/malayalam/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/gpt-5.6-sol/tamil",
+      "transcript": "results/transcripts/D-100/gpt-5.6-sol/tamil/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/bengali",
+      "transcript": "results/transcripts/D-100/sarvam-105b/bengali/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/english",
+      "transcript": "results/transcripts/D-100/sarvam-105b/english/D-100_1.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/hindi",
+      "transcript": "results/transcripts/D-100/sarvam-105b/hindi/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/kannada",
+      "transcript": "results/transcripts/D-100/sarvam-105b/kannada/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/malayalam",
+      "transcript": "results/transcripts/D-100/sarvam-105b/malayalam/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    },
+    {
+      "job": "D-100/sarvam-105b/tamil",
+      "transcript": "results/transcripts/D-100/sarvam-105b/tamil/D-100_1_english.json",
+      "rubric": "data/cases/D-100/rubric.json"
+    }
+  ]
+}

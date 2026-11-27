@@ -1,0 +1,69 @@
+{
+  "status": "completed",
+  "selected": 180,
+  "completed": 180,
+  "csv_rows": 180,
+  "estimated_reported_cost": 0.21365076,
+  "cases": [
+    {
+      "case_id": "D-006",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-009",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-015",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-047",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-050",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-068",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-071",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-076",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-086",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    },
+    {
+      "case_id": "D-100",
+      "selected": 18,
+      "completed": 18,
+      "missing": []
+    }
+  ]
+}
