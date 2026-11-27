@@ -1,8 +1,8 @@
 """Re-judge exactly the transcripts of an earlier run with another decision model.
 
 Reads each case's ``input_manifest.json`` from a finished run (by default
-``all-ten-english-v1``, the Jev run), finds the same transcript attempt and
-rubric under ``--inputs-dir``, checks both against the recorded SHA-256 so the
+``results/judges/all-ten-english-v1``, the Jev run), finds the same transcript
+attempt under ``--inputs-dir`` and the rubric under ``--cases-dir``, checks both against the recorded SHA-256 so the
 inputs are byte-identical, and scores each transcript with
 ``run_judge`` (same decision-model prompt, phases, samples, threshold and R2
 gate). Jobs that already have a judge report are skipped, so an interrupted
@@ -11,7 +11,7 @@ run can be restarted with the same command.
 Run from the repository root:
 
     python -m decision_models_pipeline.replay_run --model baseten/mammoth-1:free \
-        --output-root decision_models_pipeline/mammoth-1-english-v1
+        --output-root results/judges/mammoth-1-english-v1
 """
 
 from __future__ import annotations
@@ -30,23 +30,38 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+DEFAULT_SOURCE_RUN = RESULTS / "judges" / "all-ten-english-v1"
+DEFAULT_TRANSCRIPTS = RESULTS / "transcripts"
+DEFAULT_CASES = ROOT / "data" / "cases"
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _jobs(source_run: Path, inputs_dir: Path, output_root: Path) -> list[dict]:
+def _rel(path: Path) -> str:
+    """``path`` relative to the repository root when inside it (keeps manifests portable)."""
+
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def _jobs(source_run: Path, inputs_dir: Path, output_root: Path,
+          cases_dir: Path = DEFAULT_CASES) -> list[dict]:
     jobs = []
     for manifest_path in sorted(source_run.glob("D-*/input_manifest.json")):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         case_id = manifest["case_id"]
-        rubric = inputs_dir / "Rubrics" / Path(manifest["rubric"]).name
+        rubric = cases_dir / case_id / "rubric.json"
         if _sha256(rubric) != manifest["rubric_sha256"]:
             raise ValueError(f"{rubric} differs from the rubric used in {source_run.name}")
         for job in manifest["jobs"]:
             _, model, language = job["job"].split("/")
-            transcript = inputs_dir / case_id / model / language / Path(job["transcript"]).name
+            name = job["transcript"].replace("\\", "/").rsplit("/", 1)[-1]  # any OS separator
+            transcript = inputs_dir / case_id / model / language / name
             if _sha256(transcript) != job["sha256"]:
                 raise ValueError(f"{transcript} differs from the transcript used in {source_run.name}")
             jobs.append({"label": job["job"], "case_id": case_id, "transcript": transcript,
@@ -97,8 +112,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", required=True, help="decision model slug, e.g. baseten/mammoth-1:free")
     parser.add_argument("--output-root", required=True, type=Path)
-    parser.add_argument("--source-run", default=HERE / "all-ten-english-v1", type=Path)
-    parser.add_argument("--inputs-dir", default=HERE / "10cases", type=Path)
+    parser.add_argument("--source-run", default=DEFAULT_SOURCE_RUN, type=Path)
+    parser.add_argument("--inputs-dir", default=DEFAULT_TRANSCRIPTS, type=Path,
+                        help="transcripts folder: <case>/<doctor>/<language>/")
+    parser.add_argument("--cases-dir", default=DEFAULT_CASES, type=Path,
+                        help="case folders holding rubric.json")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--rate-limit-retries", type=int, default=10,
                         help="times to rerun a transcript that failed with HTTP 429")
@@ -117,15 +135,15 @@ def main() -> None:
     output_root.mkdir(parents=True, exist_ok=True)
     summary_csv = output_root / "judge_results.csv"
     env = _endpoint_env(args)
-    jobs = _jobs(args.source_run, args.inputs_dir, output_root)
+    jobs = _jobs(args.source_run, args.inputs_dir, output_root, args.cases_dir)
     (output_root / "input_manifest.json").write_text(json.dumps({
         "model": args.model,
         "endpoint": {"base_url": args.base_url or "https://openrouter.ai/api",
                      "decisions_path": args.decisions_path or "/alpha/decisions",
                      "api_key_env": args.api_key_env or "OPENROUTER_API_KEY",
                      "extra_body": json.loads(args.extra_body) if args.extra_body else {}},
-        "source_run": str(args.source_run), "selected": len(jobs),
-        "jobs": [{"job": j["label"], "transcript": str(j["transcript"]), "rubric": str(j["rubric"])}
+        "source_run": _rel(args.source_run), "selected": len(jobs),
+        "jobs": [{"job": j["label"], "transcript": _rel(j["transcript"]), "rubric": _rel(j["rubric"])}
                  for j in jobs]}, indent=2), encoding="utf-8")
     print(f"{len(jobs)} transcripts, inputs verified against {args.source_run.name}", flush=True)
 

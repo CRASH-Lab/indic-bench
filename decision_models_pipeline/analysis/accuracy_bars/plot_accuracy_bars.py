@@ -33,7 +33,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "quality_vs_latency"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cost_per_evaluation"))
 
-from plot_quality_latency import JEV, WORKBOOK, judges, load_truth, measure, workbook_metric
+from plot_quality_latency import SHEET, WORKBOOK, judges, load_truth, measure, workbook_metric
 from update_cost_latency_workbook import MODELS
 
 HERE = Path(__file__).resolve().parent
@@ -159,7 +159,7 @@ def plot(rows: list[dict], reference: str, output: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--sheet", type=Path, default=JEV / "10 cases (ground truth + Jev) rubrics - Sheet2.csv")
+    parser.add_argument("--sheet", type=Path, default=SHEET)
     parser.add_argument("--workbook", type=Path, default=WORKBOOK,
                         help="source of the total error-rate 95%% CIs used for the accuracy whiskers")
     parser.add_argument("--reference", default="Gemini38Flash", help="judge marked by the dotted LLM Baseline line")

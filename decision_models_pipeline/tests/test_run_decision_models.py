@@ -7,7 +7,7 @@ import pytest
 
 from decision_models_pipeline.run_decision_models import (
     DEFAULT_CONFIG,
-    HERE,
+    ROOT,
     analysis_command,
     load_registry,
     replay_command,
@@ -21,7 +21,9 @@ def test_registry_lists_every_decision_model_with_its_endpoint() -> None:
     assert list(models) == ["Jev", "Clef", "DrexMax", "GPT6Luna", "Mammoth1", "PplxDecider",
                             "SarvamPrism", "Laya"]
     assert [m.name for m in registry.models if m.reference] == ["Jev"]
-    assert registry.source_run == HERE / "all-ten-english-v1"
+    assert registry.source_run == (ROOT / "results" / "judges" / "all-ten-english-v1").resolve()
+    assert registry.inputs_dir == (ROOT / "results" / "transcripts").resolve()
+    assert registry.cases_dir == (ROOT / "data" / "cases").resolve()
 
     # OpenRouter models take the defaults.
     clef = models["Clef"]

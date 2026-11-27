@@ -11,7 +11,7 @@ Run from the repository root (Jev by default):
 or for another decision model replayed on the same transcripts:
 
     python decision_models_pipeline/analysis/probability_analysis/plot_probabilities_by_case.py \
-        --run-dir decision_models_pipeline/clef-english-v1 --name "Clef" --prefix clef \
+        --run-dir results/judges/clef-english-v1 --name "Clef" --prefix clef \
         --out-dir decision_models_pipeline/analysis/probability_analysis/clef
 """
 

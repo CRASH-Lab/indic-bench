@@ -34,6 +34,7 @@ from matplotlib.ticker import FixedLocator, MultipleLocator, NullLocator
 
 HERE = Path(__file__).resolve().parent
 JEV = HERE.parents[1]  # decision_models_pipeline/
+SHEET = JEV.parent / "data" / "physician_labels.csv"
 REGISTRY = JEV / "decision_models.yaml"
 INK = "#333333"
 MUTED = "#8a8a8a"
@@ -281,7 +282,7 @@ def plot(rows: list[dict], output: Path, metric: str, offsets: dict, error_log: 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--sheet", type=Path, default=JEV / "10 cases (ground truth + Jev) rubrics - Sheet2.csv")
+    parser.add_argument("--sheet", type=Path, default=SHEET)
     parser.add_argument("--exclude", nargs="*", default=["Laya"], help="judge names to leave out")
     parser.add_argument("--metric", choices=sorted(METRICS), default="accuracy", help="y-axis metric")
     parser.add_argument("--workbook", type=Path, default=WORKBOOK,

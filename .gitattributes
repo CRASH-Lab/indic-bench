@@ -1,0 +1,7 @@
+# Study inputs and outputs are checked by SHA-256: store and check out byte-for-byte.
+data/** -text
+results/** -text
+# Prompts are hashed into run manifests and sent verbatim: keep LF on every OS.
+prompts/*.md text eol=lf
+# Shell scripts must keep LF to run on macOS/Linux.
+*.sh text eol=lf

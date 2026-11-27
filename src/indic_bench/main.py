@@ -212,8 +212,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     batch_run.add_argument(
         "--batch-dir",
-        default="Inputs/Batch 1",
-        help="directory containing case folders",
+        default="data/cases",
+        help="directory containing case folders (default: data/cases)",
     )
     batch_run.add_argument("--case-id", required=True, help="case ID to run")
     batch_run.add_argument(

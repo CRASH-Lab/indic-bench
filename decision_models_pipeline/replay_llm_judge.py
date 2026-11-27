@@ -12,7 +12,7 @@ Run from the repository root:
 
     python -m decision_models_pipeline.replay_llm_judge \
         --judge-config config/llm_judge_gemini-3.8-flash.yaml \
-        --output-root decision_models_pipeline/llm-gemini-3.8-flash-v3_2-english-v1
+        --output-root results/judges/llm-gemini-3.8-flash-v3_2-english-v1
 """
 
 from __future__ import annotations
@@ -28,7 +28,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from indic_bench.config import load_judge_config
-from decision_models_pipeline.replay_run import HERE, ROOT, _jobs
+from decision_models_pipeline.replay_run import (
+    DEFAULT_CASES,
+    DEFAULT_SOURCE_RUN,
+    DEFAULT_TRANSCRIPTS,
+    ROOT,
+    _jobs,
+    _rel,
+)
 
 
 def _sha256(path: Path) -> str:
@@ -96,8 +103,11 @@ def main() -> None:
     parser.add_argument("--judge-config", required=True, type=Path,
                         help="judge YAML pinning model, temperature and prompt_path")
     parser.add_argument("--output-root", required=True, type=Path)
-    parser.add_argument("--source-run", default=HERE / "all-ten-english-v1", type=Path)
-    parser.add_argument("--inputs-dir", default=HERE / "10cases", type=Path)
+    parser.add_argument("--source-run", default=DEFAULT_SOURCE_RUN, type=Path)
+    parser.add_argument("--inputs-dir", default=DEFAULT_TRANSCRIPTS, type=Path,
+                        help="transcripts folder: <case>/<doctor>/<language>/")
+    parser.add_argument("--cases-dir", default=DEFAULT_CASES, type=Path,
+                        help="case folders holding rubric.json")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--rate-limit-retries", type=int, default=10,
                         help="times to rerun a transcript that failed with HTTP 429")
@@ -112,14 +122,14 @@ def main() -> None:
     output_root = args.output_root if args.output_root.is_absolute() else ROOT / args.output_root
     output_root.mkdir(parents=True, exist_ok=True)
     summary_csv = output_root / "judge_results.csv"
-    jobs = _jobs(args.source_run, args.inputs_dir, output_root)
+    jobs = _jobs(args.source_run, args.inputs_dir, output_root, args.cases_dir)
     (output_root / "input_manifest.json").write_text(json.dumps({
-        "judge_config": str(args.judge_config),
+        "judge_config": _rel(args.judge_config),
         "judge": settings.model_dump(mode="json"),
-        "judge_prompt": str(prompt_path),
+        "judge_prompt": _rel(prompt_path),
         "judge_prompt_sha256": _sha256(prompt_path),
-        "source_run": str(args.source_run), "selected": len(jobs),
-        "jobs": [{"job": j["label"], "transcript": str(j["transcript"]), "rubric": str(j["rubric"]),
+        "source_run": _rel(args.source_run), "selected": len(jobs),
+        "jobs": [{"job": j["label"], "transcript": _rel(j["transcript"]), "rubric": _rel(j["rubric"]),
                   "sha256": _sha256(j["transcript"])} for j in jobs]}, indent=2), encoding="utf-8")
     print(f"{len(jobs)} transcripts, inputs verified against {args.source_run.name}; "
           f"judge {settings.model.provider}/{settings.model.model} "

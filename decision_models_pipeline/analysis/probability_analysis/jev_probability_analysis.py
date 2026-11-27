@@ -23,7 +23,7 @@ Run from the repository root:
 The same analysis runs for any decision model replayed on the same transcripts
 (``replay_run.py``); errors are then that model's award vs the physician's:
 
-    python decision_models_pipeline/analysis/probability_analysis/jev_probability_analysis.py         --run-dir decision_models_pipeline/clef-english-v1 --name "Clef" --prefix clef         --out-dir decision_models_pipeline/analysis/probability_analysis/clef
+    python decision_models_pipeline/analysis/probability_analysis/jev_probability_analysis.py         --run-dir results/judges/clef-english-v1 --name "Clef" --prefix clef         --out-dir decision_models_pipeline/analysis/probability_analysis/clef
 """
 
 from __future__ import annotations
@@ -40,8 +40,9 @@ from scipy.stats import beta, norm
 
 HERE = Path(__file__).resolve().parent
 JEV = HERE.parents[1]  # decision_models_pipeline/
-SHEET = JEV / "10 cases (ground truth + Jev) rubrics - Sheet2.csv"
-RUN = JEV / "all-ten-english-v1"
+ROOT = JEV.parent  # repository root
+SHEET = ROOT / "data" / "physician_labels.csv"
+RUN = ROOT / "results" / "judges" / "all-ten-english-v1"
 NOUL_PATTERN = re.compile(r"noul=([0-9.]+).*\(threshold ([0-9.]+)\)")
 Z = norm.ppf(0.975)
 BLUE = "#3b6fd4"

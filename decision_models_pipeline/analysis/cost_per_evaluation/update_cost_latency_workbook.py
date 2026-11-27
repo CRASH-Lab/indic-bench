@@ -35,6 +35,7 @@ from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
 JEV = HERE.parents[1]  # decision_models_pipeline/
+RUNS = JEV.parent / "results" / "judges"
 SOURCE = HERE / "Judge cost and latency data.xlsm"
 OUTPUT = HERE / "Judge cost and latency data - updated.xlsm"
 
@@ -231,7 +232,7 @@ def main() -> None:
     parser.add_argument("--chart", type=Path, default=HERE / "judge_cost_per_evaluation.png")
     args = parser.parse_args()
 
-    data = {model: evaluations(JEV / folder) for model, (folder, _, _) in MODELS.items()}
+    data = {model: evaluations(RUNS / folder) for model, (folder, _, _) in MODELS.items()}
     for r in data[MAMMOTH]:
         r["cost"] = r["input_tokens"] * MAMMOTH_USD_PER_M_INPUT / 1e6
     boot = Bootstrap(sorted({r["case"] for r in data[MAMMOTH]}))

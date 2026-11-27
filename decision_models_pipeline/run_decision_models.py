@@ -67,6 +67,7 @@ class DecisionModel:
 class Registry:
     source_run: Path
     inputs_dir: Path
+    cases_dir: Path
     ground_truth: Path
     workbook: Path
     analysis_dir: Path
@@ -77,6 +78,10 @@ class Registry:
 def load_registry(path: Path = DEFAULT_CONFIG) -> Registry:
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     base = path.resolve().parent
+
+    def at(value: str) -> Path:
+        return (base / value).resolve()
+
     defaults = raw.get("defaults", {})
     unknown = set(defaults) - set(ENDPOINT_FIELDS)
     if unknown:
@@ -91,18 +96,19 @@ def load_registry(path: Path = DEFAULT_CONFIG) -> Registry:
         if not isinstance(settings.get("extra_body", {}), dict):
             raise ValueError(f"{name}: extra_body must be a mapping")
         models.append(DecisionModel(
-            name=name, model=settings["model"], run_dir=base / settings["run_dir"],
+            name=name, model=settings["model"], run_dir=at(settings["run_dir"]),
             analysis=settings.get("analysis", name.lower()), label=settings.get("label", name),
             base_url=settings["base_url"], decisions_path=settings["decisions_path"],
             api_key_env=settings["api_key_env"], auth_scheme=settings["auth_scheme"],
             extra_body=dict(settings.get("extra_body") or {}),
             timeout_seconds=float(settings["timeout_seconds"]), workers=int(settings["workers"]),
             enabled=bool(settings["enabled"]), reference=bool(settings.get("reference", False))))
-    llm = [SheetJudge(e["name"], base / e["run_dir"], "LLM judge (judge.md)", e["model"])
+    llm = [SheetJudge(e["name"], at(e["run_dir"]), "LLM judge (judge.md)", e["model"])
            for e in raw.get("llm_judges", [])]
-    return Registry(source_run=base / raw["source_run"], inputs_dir=base / raw["inputs_dir"],
-                    ground_truth=base / raw["ground_truth"], workbook=base / raw["workbook"],
-                    analysis_dir=base / raw["analysis_dir"], models=models, llm_judges=llm)
+    return Registry(source_run=at(raw["source_run"]), inputs_dir=at(raw["inputs_dir"]),
+                    cases_dir=at(raw.get("cases_dir", "../data/cases")),
+                    ground_truth=at(raw["ground_truth"]), workbook=at(raw["workbook"]),
+                    analysis_dir=at(raw["analysis_dir"]), models=models, llm_judges=llm)
 
 
 def replay_command(m: DecisionModel) -> list[str]:
@@ -129,7 +135,7 @@ def analysis_command(m: DecisionModel, registry: Registry) -> tuple[list[str], P
 def progress(run_dir: Path, registry: Registry) -> tuple[int, int]:
     """(transcripts with a report, transcripts expected) for one run folder."""
 
-    jobs = _jobs(registry.source_run, registry.inputs_dir, run_dir)
+    jobs = _jobs(registry.source_run, registry.inputs_dir, run_dir, registry.cases_dir)
     done = sum(1 for j in jobs if any(j["output_dir"].glob(f"{j['case_id']}_judge_*.json")))
     return done, len(jobs)
 
