@@ -5,11 +5,19 @@ build-backend = "hatchling.build"
 [project]
 name = "indic-bench"
 version = "0.1.0"
-description = "Simulated doctor-patient consultations and rubric scoring with LLM judges and decision models"
+description = "Code for \"System One Decision Models Match or Outperform an LLM Judge at Physician-Validated Rubric Grading, at a Fraction of the Cost\""
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "CRASH Lab, Koita Centre for Digital Health, Ashoka University"}]  # TODO(owner): list authors
+authors = [
+  {name = "Anirudh Gangadharan"},
+  {name = "Rakesh Pallala"},
+  {name = "Anjali Gangadharan"},
+  {name = "Telcia Niom"},
+  {name = "Disha Agrawal"},
+  {name = "Anurag Agrawal"},
+  {name = "Suvrankar Datta", email = "suvrankar.datta@ashoka.edu.in"},
+]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
