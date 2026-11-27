@@ -43,3 +43,29 @@ testing_models/
 30B_param/
 lang_summary.csv
 rubric_analysis.csv
+
+# Secrets: never commit real env files (the template is fine)
+.env.*
+!.env.example
+*.pem
+*credentials*.json
+
+# OS, editor and tool caches
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.ruff_cache/
+.mypy_cache/
+.benchmarks/
+.idea/
+.vscode/
+.v/
+venv/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Release-prep working notes
+AGENT_RELEASE_FIX.md
+_template/
