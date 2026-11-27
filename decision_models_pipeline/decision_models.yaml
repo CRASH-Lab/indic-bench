@@ -35,7 +35,7 @@ decision_models:
   # The reference run. Its decisions are already in the ground-truth sheet, so
   # the judge stage never reruns it; it is still analysed.
   - name: Jev
-    model: "~typesafe/jev-latest"
+    model: "typesafe/jev-1.14"  # paper: Jev 1.14; recorded run called ~typesafe/jev-latest
     label: Jev English
     run_dir: ../results/judges/all-ten-english-v1
     analysis: jev

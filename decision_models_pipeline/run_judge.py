@@ -1,4 +1,4 @@
-"""CLI: score saved transcripts with phased Jev (``~typesafe/jev-latest``).
+"""CLI: score saved transcripts with phased Jev (``typesafe/jev-1.14``).
 
 Configuration: ``prompts/judge.md``,
 three per-axis phases, 3 majority-voted samples, 12 questions per request,

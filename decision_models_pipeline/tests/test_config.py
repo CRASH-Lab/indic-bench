@@ -14,7 +14,7 @@ def test_falls_back_to_openrouter_api_key(tmp_path: Path) -> None:
         project_root=tmp_path, environment={"OPENROUTER_API_KEY": "or-key"}
     )
     assert config.api_key == "or-key"
-    assert config.model == "~typesafe/jev-latest"
+    assert config.model == "typesafe/jev-1.14"
     assert config.base_url == "https://openrouter.ai/api"
     assert config.samples == 3
     assert config.max_questions_per_request == 12

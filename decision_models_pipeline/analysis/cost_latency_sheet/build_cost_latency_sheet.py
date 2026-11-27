@@ -35,8 +35,9 @@ HERE = Path(__file__).resolve().parent
 JEV = HERE.parents[1]  # decision_models_pipeline/
 REGISTRY = JEV / "decision_models.yaml"
 
-# Exchange rate for converting INR prices to USD (x-rates.com mid-market, 13 Nov 2026).
-INR_PER_USD = 94.18
+# Exchange rate for converting INR prices to USD: the rate used in the paper
+# (Table S7) and in cost_per_evaluation.
+INR_PER_USD = 94.94
 # Providers that return no cost in the report: the cost is estimated from input
 # tokens at the provider's list price. (price per million input tokens, price
 # currency, note)
@@ -69,8 +70,10 @@ def judges() -> list[dict]:
 
 def totals(run_dir: Path) -> dict:
     durations, cost, calls, retries, prompt, completion = [], 0.0, 0, 0, 0, 0
+    models = set()
     for path in sorted(run_dir.glob("D-*/*/*/*_judge_*.json")):
         report = json.loads(path.read_text(encoding="utf-8"))
+        models.add(report["model"]["name"])
         usage = report["usage"]
         durations.append(float(report["run"]["duration_seconds"]))
         cost += float(usage.get("estimated_cost") or 0)
@@ -80,7 +83,8 @@ def totals(run_dir: Path) -> dict:
         completion += int(usage.get("completion_tokens") or 0)
     if not durations:
         raise ValueError(f"no judge reports under {run_dir}")
-    return {"transcripts": len(durations), "calls": calls, "retries": retries, "prompt_tokens": prompt,
+    # The model the run actually called (the registry may pin a newer id for future runs).
+    return {"model_id": ", ".join(sorted(models)), "transcripts": len(durations), "calls": calls, "retries": retries, "prompt_tokens": prompt,
             "completion_tokens": completion, "reported_cost": cost, "total_s": float(np.sum(durations)),
             "mean_s": float(np.mean(durations)), "median_s": float(np.median(durations)),
             "p95_s": float(np.percentile(durations, 95))}

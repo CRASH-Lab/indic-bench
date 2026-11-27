@@ -1,6 +1,6 @@
 """Step 4: rebuild the paper's tables and figures from committed results. No API calls.
 
-Inputs:  data/physician_labels.csv, results/judges/*/ (judge reports), data/cases/*/rubric.json
+Inputs:  data/physician_labels.csv, results/judges/*/ (judge reports, text removed)
 Outputs: decision_models_pipeline/analysis/**  (PNG/PDF/SVG figures and CSV tables)
          results/judge_comparison.xlsx         (every judge's decision next to the physician's)
 Keys:    none
@@ -54,7 +54,11 @@ def main() -> int:
         print(f"== {name}", flush=True)
         if subprocess.run([sys.executable, *args], cwd=ROOT).returncode:
             failed.append(name)
-    print("all tables rebuilt" if not failed else f"FAILED: {failed}")
+    if not failed:
+        print("== check against the paper", flush=True)
+        if subprocess.run([sys.executable, str(ROOT / "scripts" / "check_paper_numbers.py")], cwd=ROOT).returncode:
+            failed.append("check_paper_numbers")
+    print("all tables rebuilt and checked" if not failed else f"FAILED: {failed}")
     return 1 if failed else 0
 
 

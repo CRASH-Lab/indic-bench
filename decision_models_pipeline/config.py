@@ -28,9 +28,10 @@ DEFAULT_AUTH_SCHEME = "Bearer"
 # OpenRouter requires the "~" prefix for this rolling alias (confirmed against
 # the live API: plain "typesafe/jev-latest" returns "Model ... does not
 # exist"). The "~" marks a version-redirect alias rather than a pinned model
-# id; pin to a dated release (e.g. "typesafe/jev-1.13", no "~") if you need
-# a stable version instead of always-latest.
-DEFAULT_MODEL = "~typesafe/jev-latest"
+# id; a dated release is pinned without it. The paper reports Jev 1.14; the
+# study's recorded runs called "~typesafe/jev-latest" (Nov 2026). New runs pin
+# 1.14 so results do not drift with later Jev releases.
+DEFAULT_MODEL = "typesafe/jev-1.14"
 DEFAULT_MAX_QUESTIONS_PER_REQUEST = 12
 DEFAULT_NOUL_THRESHOLD = 0.5
 DEFAULT_SAMPLES = 3

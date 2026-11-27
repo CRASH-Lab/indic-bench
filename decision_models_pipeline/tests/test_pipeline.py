@@ -195,7 +195,7 @@ async def test_pipeline_produces_a_judge_output_and_csv_row(tmp_path: Path) -> N
     assert saved.result.R2_diagnosis.matched_diagnosis == "Correct disease"
     assert saved.result.overall.score_out_of_100 == pytest.approx(82.2222, abs=1e-3)
     assert saved.result.model.provider == "openrouter"
-    assert saved.result.model.name == "~typesafe/jev-latest"
+    assert saved.result.model.name == "typesafe/jev-1.14"
     assert saved.result.usage.calls == client.calls
     assert saved.summary_csv_error is None
 
@@ -216,7 +216,7 @@ async def test_pipeline_produces_a_judge_output_and_csv_row(tmp_path: Path) -> N
     assert len(rows) == 1
     assert rows[0]["case_id"] == "CASE_1"
     assert rows[0]["judge_provider"] == "openrouter"
-    assert rows[0]["judge_model"] == "~typesafe/jev-latest"
+    assert rows[0]["judge_model"] == "typesafe/jev-1.14"
 
 
 @pytest.mark.asyncio

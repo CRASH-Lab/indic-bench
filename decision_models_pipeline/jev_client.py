@@ -8,7 +8,7 @@ has its own endpoint, request shape, and response shape:
     Authorization: Bearer <OPENROUTER_API_KEY>
 
     {
-      "model": "~typesafe/jev-latest",
+      "model": "typesafe/jev-1.14",
       "state": <string | object | array, shared context>,
       "questions": {
         "<key>": {
