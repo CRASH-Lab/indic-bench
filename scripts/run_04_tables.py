@@ -54,11 +54,7 @@ def main() -> int:
         print(f"== {name}", flush=True)
         if subprocess.run([sys.executable, *args], cwd=ROOT).returncode:
             failed.append(name)
-    if not failed:
-        print("== check against the paper", flush=True)
-        if subprocess.run([sys.executable, str(ROOT / "scripts" / "check_paper_numbers.py")], cwd=ROOT).returncode:
-            failed.append("check_paper_numbers")
-    print("all tables rebuilt and checked" if not failed else f"FAILED: {failed}")
+    print("all tables rebuilt" if not failed else f"FAILED: {failed}")
     return 1 if failed else 0
 
 

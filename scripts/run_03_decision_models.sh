@@ -2,7 +2,7 @@
 # Step 3: score the same 180 transcripts with every decision model in
 # decision_models_pipeline/decision_models.yaml (Jev is the reference run).
 #
-# Inputs:  results/judges/all-ten-english-v1 (job list), plus the unreleased study
+# Inputs:  results/judges/jev1.14-english-v1 (job list), plus the unreleased study
 #          transcripts in results/transcripts/ and rubrics in data/cases/<case>/rubric.json
 #          (local folders that git ignore; each file is checked by SHA-256)
 # Outputs: results/judges/<model>-english-v1/

@@ -47,7 +47,7 @@ from update_cost_latency_workbook import MODELS  # noqa: E402
 
 _COLOUR_BY_RUN = {folder: colour for folder, _, colour in MODELS.values()}
 _ORG_BY_NAME = {
-    "Jev": ("TypeSafe", "all-ten-english-v1"),
+    "Jev": ("TypeSafe", "jev1.14-english-v1"),
     "Clef": ("Cloudflare", "clef-english-v1"),
     "DrexMax": ("Nace AI", "drex-max-english-v1"),
     "GPT6Luna": ("OpenAI", "gpt-6-luna-decisions-english-v1"),

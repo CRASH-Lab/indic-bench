@@ -21,7 +21,7 @@ def test_registry_lists_every_decision_model_with_its_endpoint() -> None:
     assert list(models) == ["Jev", "Clef", "DrexMax", "GPT6Luna", "Mammoth1", "PplxDecider",
                             "SarvamPrism", "Laya"]
     assert [m.name for m in registry.models if m.reference] == ["Jev"]
-    assert registry.source_run == (ROOT / "results" / "judges" / "all-ten-english-v1").resolve()
+    assert registry.source_run == (ROOT / "results" / "judges" / "jev1.14-english-v1").resolve()
     assert registry.inputs_dir == (ROOT / "results" / "transcripts").resolve()
     assert registry.cases_dir == (ROOT / "data" / "cases").resolve()
 

@@ -1,7 +1,7 @@
 """Re-judge exactly the transcripts of an earlier Jev run with a chat LLM judge.
 
 The LLM counterpart of ``replay_run``: the same job list (each case's
-``input_manifest.json`` from ``all-ten-english-v1``, every transcript and
+``input_manifest.json`` from ``jev1.14-english-v1``, every transcript and
 rubric checked byte-for-byte against the recorded SHA-256), but each
 transcript is scored by ``indic_bench.main judge`` with a judge config that
 pins the model, temperature and prompt (``prompts/judge.md``, the rules

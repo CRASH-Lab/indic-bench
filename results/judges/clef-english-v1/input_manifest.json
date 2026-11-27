@@ -1,6 +1,6 @@
 {
   "model": "cloudflare/clef",
-  "source_run": "results/judges/all-ten-english-v1",
+  "source_run": "results/judges/jev1.14-english-v1",
   "selected": 180,
   "jobs": [
     {

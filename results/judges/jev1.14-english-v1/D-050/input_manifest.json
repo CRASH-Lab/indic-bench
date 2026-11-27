@@ -1,0 +1,208 @@
+{
+  "case_id": "D-050",
+  "selection_rule": "latest numbered completed attempt",
+  "rubric": "Rubrics/D-050-rubric-granular.json",
+  "rubric_sha256": "17a51b522c716b7187a723569002be32b2af40e73d63167c1a667af422a2c89b",
+  "judge_prompt": "prompts/judge_v3.md",
+  "judge_prompt_sha256": "1bd44ca298e8c7d89a296a2d6720842c5c9007239463193c6a562cab3fdf8b7f",
+  "jobs": [
+    {
+      "job": "D-050/gemini-3.1-pro/bengali",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/bengali/D-050_1_english.json",
+      "original": "D-050/gemini-3.1-pro/bengali/D-050_1.json",
+      "sha256": "e6f6cf0df4b133e57e61a30c75b114d9f958e044a40f1b59aabafffe42d38d0c",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/bengali",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/english",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/english/D-050_1.json",
+      "original": "D-050/gemini-3.1-pro/english/D-050_1.json",
+      "sha256": "cf8e7a55976053eed74c841ac42f98e98492228a1fb9a75f976633be627cd7df",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/english",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/hindi",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/hindi/D-050_1_english.json",
+      "original": "D-050/gemini-3.1-pro/hindi/D-050_1.json",
+      "sha256": "a61e3c76db5e0d34e26fdb0a3b8ba51c7daeaeef4ffae0afd1121c1fc40df660",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/hindi",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/kannada",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/kannada/D-050_1_english.json",
+      "original": "D-050/gemini-3.1-pro/kannada/D-050_1.json",
+      "sha256": "f9c134e20fa65a137b470037ad16e1548cca0e8c4477b5c6c65cccab56e55217",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/kannada",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/malayalam",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/malayalam/D-050_1_english.json",
+      "original": "D-050/gemini-3.1-pro/malayalam/D-050_1.json",
+      "sha256": "6c596f2d8fd020862004a4d3912eafc56890c64a93a945c28767f678e56a7516",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/malayalam",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gemini-3.1-pro/tamil",
+      "attempt": 1,
+      "transcript": "D-050/gemini-3.1-pro/tamil/D-050_1_english.json",
+      "original": "D-050/gemini-3.1-pro/tamil/D-050_1.json",
+      "sha256": "4c679f5bb068299e6dd1e6e44beab57903b1bb5509085c1f55d6800e41b1f57e",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gemini-3.1-pro/tamil",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/bengali",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/bengali/D-050_1_english.json",
+      "original": "D-050/gpt-5.6-sol/bengali/D-050_1.json",
+      "sha256": "dd720edaa692cb53c3b57623514590ca47c14ca8e467ecf26a453817fd2ab12a",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/bengali",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/english",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/english/D-050_1.json",
+      "original": "D-050/gpt-5.6-sol/english/D-050_1.json",
+      "sha256": "3316a55fcc9fd21fb0b5ec36d6ac3845e4806414a8e61d1342088d6618e16428",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/english",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/hindi",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/hindi/D-050_1_english.json",
+      "original": "D-050/gpt-5.6-sol/hindi/D-050_1.json",
+      "sha256": "639a4ddca80065d87a7ea691d42b37b1f751fb6bb66a6ce707fccb2496b21c13",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/hindi",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/kannada",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/kannada/D-050_1_english.json",
+      "original": "D-050/gpt-5.6-sol/kannada/D-050_1.json",
+      "sha256": "61e652ddef91eb60e4d91412aadcc1a41bc8eb881111783e18c125d073312eb3",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/kannada",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/malayalam",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/malayalam/D-050_1_english.json",
+      "original": "D-050/gpt-5.6-sol/malayalam/D-050_1.json",
+      "sha256": "0275f3dd5de71a616e62cfb902588808673a941a2c2e1f6ec25ea8801fd210dc",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/malayalam",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/gpt-5.6-sol/tamil",
+      "attempt": 1,
+      "transcript": "D-050/gpt-5.6-sol/tamil/D-050_1_english.json",
+      "original": "D-050/gpt-5.6-sol/tamil/D-050_1.json",
+      "sha256": "19a0525e604259b7e9d9d77a186c4942c99030768615176b0ca812d62882a33c",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/gpt-5.6-sol/tamil",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/bengali",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/bengali/D-050_1_english.json",
+      "original": "D-050/sarvam-105b/bengali/D-050_1.json",
+      "sha256": "0f9f68d1368056e825087ba7ed9189e053d8e8fd161df9b55165b71b12cc02b1",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/bengali",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/english",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/english/D-050_1.json",
+      "original": "D-050/sarvam-105b/english/D-050_1.json",
+      "sha256": "5dea4f2daf9e1274e4ed8dbb07f81ccda6807efacd73563b7f1f7675244c46ed",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/english",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/hindi",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/hindi/D-050_1_english.json",
+      "original": "D-050/sarvam-105b/hindi/D-050_1.json",
+      "sha256": "71a1b81ef70d7ecdeec2d2ba5b4ee75d0df431091dcdee8c4b661b59476adf43",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/hindi",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/kannada",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/kannada/D-050_1_english.json",
+      "original": "D-050/sarvam-105b/kannada/D-050_1.json",
+      "sha256": "8966db2e34fd09b2fc8155b0bee5aebe944185d54abde01d532fe7304fb65110",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/kannada",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/malayalam",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/malayalam/D-050_1_english.json",
+      "original": "D-050/sarvam-105b/malayalam/D-050_1.json",
+      "sha256": "01326e23899e24271ecb6661b39d8667b647b40747b85bc5dc720c3e65956eab",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/malayalam",
+      "completed_attempts": [
+        1
+      ]
+    },
+    {
+      "job": "D-050/sarvam-105b/tamil",
+      "attempt": 1,
+      "transcript": "D-050/sarvam-105b/tamil/D-050_1_english.json",
+      "original": "D-050/sarvam-105b/tamil/D-050_1.json",
+      "sha256": "80230c5e92b635b12a41ce8c77ca9e780ddb5d88bb1f01d3edea9d97e02f7075",
+      "output_dir": "results/judges/jev1.14-english-v1/D-050/sarvam-105b/tamil",
+      "completed_attempts": [
+        1
+      ]
+    }
+  ]
+}

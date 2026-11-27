@@ -46,7 +46,7 @@ OUTPUT = HERE / "Judge cost and latency data - updated.xlsm"
 # Cloudflare orange, DeepSeek periwinkle, TypeSafe magenta, Sarvam amber (the
 # warm end of its blue-to-orange brand gradient) and Perplexity teal.
 MODELS = {
-    "~typesafe/jev-latest": ("all-ten-english-v1", "Jev", "#d946a8"),
+    "~typesafe/jev-latest": ("jev1.14-english-v1", "Jev", "#d946a8"),
     "cloudflare/clef": ("clef-english-v1", "Clef", "#ee7d3b"),
     "nace-ai/drex-max": ("drex-max-english-v1", "Drex Max", "#3d4450"),
     "openai/gpt-6-luna-decisions": ("gpt-6-luna-decisions-english-v1", "GPT-6 Luna", "#10a37f"),

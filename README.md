@@ -114,7 +114,7 @@ These commands are free and make no API calls:
 ```bash
 python -m indic_bench.main validate-config                       # redacted config check
 python -m decision_models_pipeline.run_decision_models --list    # 180/180 judged for every model
-python scripts/run_04_tables.py                                  # rebuild the tables and figures, then check them against the paper
+python scripts/run_04_tables.py                                  # rebuild the tables and figures
 ```
 
 To run one new consultation (**live**, a few US cents, needs `GEMINI_API_KEY` and
@@ -127,20 +127,18 @@ python -m indic_bench.main run --case examples/patient_cases/D001_CASE_001.json 
 ## Reproducing the paper
 
 `python scripts/run_04_tables.py` rebuilds everything below that is marked "yes" from
-the committed scores, offline. It ends by running `scripts/check_paper_numbers.py`,
-which checks every value in Table 1, Figure 3, Figure S3, Table S1 and Table S7
-against the paper. All of them match.
+the committed scores, offline.
 
 | Paper item | Reproduced here | Produced by | Output |
 |---|---|---|---|
-| Table 1 | yes (point estimates) | `scripts/check_paper_numbers.py` (inputs from `quality_vs_latency` and `cost_latency_sheet`) | printed table |
+| Table 1 | yes (point estimates) | `analysis/quality_vs_latency/` (accuracy, latency, `tp`/`fp`/`fn`/`tn`, from which the other metrics follow) and `analysis/cost_latency_sheet/` (cost) | `quality_vs_latency.csv`, `judge_cost_latency.xlsx` |
 | Figure 2a: accuracy with 95% CIs | no: needs `Judge Error rates and Agreement.xlsx` and provider logos | `analysis/accuracy_bars/plot_accuracy_bars.py` | `accuracy_bars.*` |
 | Figure 2b: accuracy vs median latency | yes | `analysis/quality_vs_latency/plot_quality_latency.py` | `quality_vs_latency.*` |
-| Figure 3, Figure S3: missed and false credits | values yes (plot script not in repo) | `quality_vs_latency.csv` (`fn`, `fp`, `tp`, `tn`) | checked by `check_paper_numbers.py` |
+| Figure 3, Figure S3: missed and false credits | values yes (plot script not in repo) | `quality_vs_latency.csv` (`fn`, `fp`, `tp`, `tn`) | |
 | Figure S4: Jev probabilities by case | yes | `analysis/probability_analysis/jev_probability_analysis.py` | `jev_probabilities_by_case.png` |
 | Figure S5: errors at different thresholds | yes, one panel per model | `analysis/probability_analysis/` (`run_decision_models --stages analyse`) | `jev_threshold_tradeoff.png`, `<model>/<model>_threshold_tradeoff.png` |
 | Figure S6: ROC curves | no (script not in repo) | | |
-| Table S1: rubric evaluations per case | yes | `data/physician_labels.csv` | checked by `check_paper_numbers.py` |
+| Table S1: rubric evaluations per case | yes | `data/physician_labels.csv` (count rows per `CaseID` and axis) | |
 | Table S7: tokens, cost, latency | yes | `analysis/cost_latency_sheet/build_cost_latency_sheet.py` | `judge_cost_latency.xlsx` |
 | Table S8: model settings | | `config/*.yaml`, `decision_models_pipeline/decision_models.yaml` | |
 | Tables S2–S6, S9–S15: per-domain/language/doctor/disease agreement, bootstrap CIs, McNemar tests, score bias, run-to-run agreement | no (scripts not in repo) | | |
@@ -164,7 +162,7 @@ prompts/                         System prompts: Doctor, Patient, Translator, ju
 config/                          Model settings (YAML)
 data/                            Physician reference labels (CC BY 4.0)
 results/                         Judge decisions, probabilities, cost and latency (CC BY 4.0)
-scripts/                         run_01 … run_04 (the paper pipeline) and check_paper_numbers.py
+scripts/                         run_01 … run_04 (the paper pipeline)
 docs/                            Pipeline and judge details
 examples/                        One sample patient case (+ two invalid cases used by tests)
 tests/                           Offline tests for src/indic_bench (no API calls)

@@ -2,7 +2,7 @@
 
 Repeats the D-006 analyses in ``jev_vs_deepseek/`` (plot_jev_probabilities,
 exact_ci_bins, calibration_ci, ci_analysis, plot_threshold_tradeoff) across all
-10 cases. Jev's per-rubric probabilities come from the ``all-ten-english-v1``
+10 cases. Jev's per-rubric probabilities come from the ``jev1.14-english-v1``
 run; ground truth comes from the physician-reviewed sheet, where a decision is
 a Jev error when ``Mismatch`` = 1.
 
@@ -42,7 +42,7 @@ HERE = Path(__file__).resolve().parent
 JEV = HERE.parents[1]  # decision_models_pipeline/
 ROOT = JEV.parent  # repository root
 SHEET = ROOT / "data" / "physician_labels.csv"
-RUN = ROOT / "results" / "judges" / "all-ten-english-v1"
+RUN = ROOT / "results" / "judges" / "jev1.14-english-v1"
 NOUL_PATTERN = re.compile(r"noul=([0-9.]+).*\(threshold ([0-9.]+)\)")
 Z = norm.ppf(0.975)
 BLUE = "#3b6fd4"

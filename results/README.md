@@ -22,7 +22,7 @@ results/judges/<run>/
 
 | Run folder | Judge (paper name) | Type |
 |---|---|---|
-| `all-ten-english-v1` | Jev 1.14, the reference run (recorded model ID `~typesafe/jev-latest`) | decision model |
+| `jev1.14-english-v1` | Jev 1.14, the reference run (recorded model ID `~typesafe/jev-latest`) | decision model |
 | `clef-english-v1` | Clef | decision model |
 | `drex-max-english-v1` | Drex Max | decision model |
 | `gpt-6-luna-decisions-english-v1` | GPT-6 Luna (Decisions API) | decision model |

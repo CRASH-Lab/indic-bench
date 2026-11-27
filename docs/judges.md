@@ -97,6 +97,6 @@ python -m decision_models_pipeline.run_decision_models --models SarvamPrism    #
 
 Re-judging the study's inputs needs the unreleased transcripts and rubrics (in
 `results/transcripts/` and `data/cases/`, which git ignores). Every input is checked
-against the SHA-256 in `results/judges/all-ten-english-v1`. `--list` and the
+against the SHA-256 in `results/judges/jev1.14-english-v1`. `--list` and the
 `analyse`/`sheet` stages need only the committed judge outputs. More detail is in
 [`decision_models_pipeline/README.md`](../decision_models_pipeline/README.md).

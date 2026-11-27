@@ -1,7 +1,7 @@
 """Re-judge exactly the transcripts of an earlier run with another decision model.
 
 Reads each case's ``input_manifest.json`` from a finished run (by default
-``results/judges/all-ten-english-v1``, the Jev run), finds the same transcript
+``results/judges/jev1.14-english-v1``, the Jev run), finds the same transcript
 attempt under ``--inputs-dir`` and the rubric under ``--cases-dir``, checks both against the recorded SHA-256 so the
 inputs are byte-identical, and scores each transcript with
 ``run_judge`` (same decision-model prompt, phases, samples, threshold and R2
@@ -31,7 +31,7 @@ from dotenv import dotenv_values
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-DEFAULT_SOURCE_RUN = RESULTS / "judges" / "all-ten-english-v1"
+DEFAULT_SOURCE_RUN = RESULTS / "judges" / "jev1.14-english-v1"
 DEFAULT_TRANSCRIPTS = RESULTS / "transcripts"
 DEFAULT_CASES = ROOT / "data" / "cases"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step 2: re-score the study's 180 English transcripts with the two LLM judges.
 #
-# Inputs:  results/judges/all-ten-english-v1 (job list), plus the unreleased study
+# Inputs:  results/judges/jev1.14-english-v1 (job list), plus the unreleased study
 #          transcripts in results/transcripts/ and rubrics in data/cases/<case>/rubric.json
 #          (local folders that git ignore; each file is checked by SHA-256)
 # Outputs: results/judges/llm-gemini-3.8-flash-v3_2-english-v1/

@@ -13,7 +13,7 @@
 # Every model gets the same inputs: the transcripts and rubrics of the Jev
 # reference run (source_run), checked by SHA-256 before anything is sent.
 
-source_run: ../results/judges/all-ten-english-v1
+source_run: ../results/judges/jev1.14-english-v1
 inputs_dir: ../results/transcripts
 cases_dir: ../data/cases
 ground_truth: ../data/physician_labels.csv
@@ -37,7 +37,7 @@ decision_models:
   - name: Jev
     model: "typesafe/jev-1.14"  # paper: Jev 1.14; recorded run called ~typesafe/jev-latest
     label: Jev English
-    run_dir: ../results/judges/all-ten-english-v1
+    run_dir: ../results/judges/jev1.14-english-v1
     analysis: jev
     reference: true
 

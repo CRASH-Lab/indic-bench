@@ -25,7 +25,7 @@
   },
   "judge_prompt": "prompts/judge_v3_2.md",
   "judge_prompt_sha256": "07cad339f8e145bd4f55e4fded2201d3173594b7054fce5b102c0e515a2f7dc0",
-  "source_run": "results/judges/all-ten-english-v1",
+  "source_run": "results/judges/jev1.14-english-v1",
   "selected": 180,
   "jobs": [
     {
