@@ -8,6 +8,13 @@ version = "0.1.0"
 description = "Simulated doctor-patient consultations and rubric scoring with LLM judges and decision models"
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CRASH Lab, Koita Centre for Digital Health, Ashoka University"}]  # TODO(owner): list authors
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+]
 dependencies = [
   "httpx>=0.27,<1",
   "pydantic>=2.10,<3",
@@ -31,6 +38,10 @@ analysis = [
   "pillow>=10,<13",
   "scipy>=1.11,<2",
 ]
+
+[project.urls]
+Repository = "https://github.com/CRASH-Lab/indic-bench"
+Issues = "https://github.com/CRASH-Lab/indic-bench/issues"
 
 [project.scripts]
 indic-bench = "indic_bench.main:main"

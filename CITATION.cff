@@ -1,0 +1,18 @@
+# TODO(owner): replace the entity author with the paper's authors (family-names,
+# given-names, affiliation, orcid), and add the venue / DOI / arXiv URL when known.
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "System One Decision Models Outperform an LLM Judge at Matching Physician Rubric Grading, at a Fraction of the Cost"
+type: software
+authors:
+  - name: "CRASH Lab, Koita Centre for Digital Health, Ashoka University"
+version: 0.1.0
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/CRASH-Lab/indic-bench"
+keywords:
+  - LLM evaluation
+  - LLM-as-a-judge
+  - decision models
+  - clinical consultation
+  - Indian languages
