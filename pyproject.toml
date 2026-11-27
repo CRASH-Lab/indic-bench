@@ -56,3 +56,7 @@ testpaths = ["tests", "decision_models_pipeline/tests"]
 [tool.ruff]
 target-version = "py310"
 extend-exclude = ["results", "data"]
+
+[tool.ruff.lint]
+# Pin the rule set so results don't change with ruff's defaults (0.17 widened them).
+select = ["E4", "E7", "E9", "F"]
