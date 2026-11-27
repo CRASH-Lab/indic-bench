@@ -39,7 +39,7 @@ The transcripts and judge outputs built from these files are in
 
 - **Patient case** (`patient_<language>.json`): the patient's age, sex and region, an
   opening complaint, and `reveal_if_asked` facts grouped by topic. The Patient LLM
-  sees only this file. The format is described in the [main README](../README.md#input-formats).
+  sees only this file. The format is described in the [pipeline docs](../docs/pipeline.md#input-formats).
 - **Rubric** (`rubric.json`): R1 and R3 items carry a weight of 2, 1 or −2 (unsafe
   advice). R2 scores 100/80/60/40/20 for the correct diagnosis at rank 1–5, or 0 if
   it is absent. These are the granular rubrics the judges in `results/judges/` were

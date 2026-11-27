@@ -1,17 +1,13 @@
-# Indic Bench
+# System One Decision Models Outperform an LLM Judge at Matching Physician Rubric Grading, at a Fraction of the Cost
 
-Code for the study *System One Decision Models Outperform an LLM Judge at Matching
-Physician Rubric Grading, at a Fraction of the Cost*.
+**Venue:** TBD (not yet submitted)
 
-The repository does three things:
+**Authors:** TBD<br>
+CRASH Lab, Koita Centre for Digital Health, Ashoka University
 
-1. **Generates transcripts.** A Doctor LLM interviews a simulated Patient LLM in
-   English or one of five Indian languages, then gives five ranked diagnoses and a
-   management plan. Non-English transcripts are translated into English.
-2. **Scores transcripts with an LLM judge.** A chat LLM scores each transcript
-   against a case-specific rubric.
-3. **Scores transcripts with decision models.** System-one decision models such as
-   Jev score the same rubric, one yes/no question per rubric item.
+[Paper: TBD] · [arXiv: TBD] · [Dataset: `data/` and `results/` in this repository] · [Project page: TBD]
+
+<!-- TODO(owner): add assets/overview.png and show it here. -->
 
 ```text
 patient case (JSON) ──► Doctor LLM ⇄ Patient LLM ──► transcript ──► English translation
@@ -24,43 +20,60 @@ patient case (JSON) ──► Doctor LLM ⇄ Patient LLM ──► transcript �
                                                       per-rubric scores, cost, latency
 ```
 
-## Repository layout
+## Overview
 
-```text
-src/indic_bench/            Transcript generation, translation and the LLM judge (CLI: indic_bench.main)
-decision_models_pipeline/    Decision-model judge (Jev and every other Decisions-API model)
-  analysis/                  Scripts behind the paper's tables and figures
-prompts/                     System prompts for the Doctor, Patient, Translator and judge
-config/                      Model settings (YAML)
-examples/                    One sample patient case (+ two invalid cases used by tests)
-tests/                       Offline tests for src/indic_bench (no API calls)
-decision_models_pipeline/tests/   Offline tests for the decision-model judge
-```
+Indic Bench simulates doctor-patient consultations in English and five Indian
+languages (Bengali, Hindi, Kannada, Malayalam, Tamil). It then compares how well
+different automatic judges reproduce physician rubric grading.
 
-| Prompt | Used by |
-|---|---|
-| `prompts/doctor.md` | Doctor LLM |
-| `prompts/patient.md` | Patient LLM |
-| `prompts/translator.md` | English translation of non-English transcripts |
-| `prompts/judge.md` | Both judge types |
+1. **Generate transcripts.** A Doctor LLM interviews a simulated Patient LLM, then
+   gives five ranked diagnoses and a management plan. Non-English transcripts are
+   translated into English.
+2. **Score with an LLM judge.** A chat LLM scores each transcript against a
+   case-specific rubric.
+3. **Score with decision models.** System-one decision models such as Jev score the
+   same rubric, one typed question per rubric item.
 
-**One judge prompt for both judge types.** LLM judges receive `prompts/judge.md` whole.
-For decision models, `decision_models_pipeline/mapping.py` splits its `R1 phase`,
-`R2 phase` and `R3 phase` sections into three self-contained inputs, so the scoring
-rules and worked examples are the same for every judge. A test checks that these
-inputs are byte-identical to the ones the decision models received in the study.
+On 10 physician-reviewed cases (180 English transcripts, 8,496 rubric decisions), Jev
+matched the physicians' grades for **98.0%** of decisions. The best LLM judge, Gemini
+3.8 Flash, matched **94.0%**. Jev cost **US$0.21** in total (Gemini: US$15.00), and its
+median latency per transcript was **11 s** (Gemini: 130 s). Every number in the
+[Results](#results) table is rebuilt from committed files by `scripts/run_04_tables.py`.
 
-## Setup
+## Installation
 
-Requires Python 3.10 or newer.
+Requires Python 3.10 or newer. On macOS or Linux:
 
 ```bash
+git clone https://github.com/CRASH-Lab/indic-bench.git
+cd indic-bench
 python -m venv .venv
-source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"            # add ",analysis" to run the analysis scripts
+source .venv/bin/activate
+python -m pip install -U pip       # editable installs need pip >= 21.3
+pip install -e ".[dev,analysis]"   # [dev]: tests; [analysis]: tables and figures
+pytest                             # offline, no API keys needed
 ```
 
-Create a `.env` file in the repository root with the keys for the providers you use:
+<details>
+<summary>Windows (PowerShell)</summary>
+
+```powershell
+git clone https://github.com/CRASH-Lab/indic-bench.git
+cd indic-bench
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -e ".[dev,analysis]"
+pytest
+```
+
+The shell scripts in `scripts/` need Git Bash or WSL. `scripts/run_04_tables.py` runs anywhere.
+</details>
+
+### API keys
+
+You need keys only to make new model calls. Tests and table rebuilding need none.
+Copy `.env.example` to `.env` and fill in the keys for the models you use. Never commit `.env`.
 
 | Variable | Needed for |
 |---|---|
@@ -68,192 +81,129 @@ Create a `.env` file in the repository root with the keys for the providers you 
 | `OPENROUTER_API_KEY` | GPT-5.6 Sol Doctor, DeepSeek judge, Jev and other OpenRouter decision models |
 | `SARVAM_API_KEY` | Sarvam 105B Doctor, Sarvam Prism |
 | `MAMMOTH_API_KEY` | Mammoth-1 (Baseten) |
+| `LAYA_API_KEY` | Laya (self-hosted) |
+| `OPENROUTER_BASE_URL`, `GEMINI_BASE_URL`, `SARVAM_BASE_URL` | optional endpoint overrides |
+| `JEV_API_KEY`, `JEV_BASE_URL`, `JEV_DECISIONS_PATH`, `JEV_AUTH_SCHEME`, `JEV_MODEL`, `JEV_EXTRA_BODY` | optional decision-model endpoint overrides ([details](decision_models_pipeline/README.md#other-decision-models)) |
 
-Never commit `.env`. To check the configuration without calling any API:
+## Data
+
+All data is released under CC BY 4.0. The patient cases are **synthetic** clinical
+vignettes. See the [datasheet](data/README.md) for full details.
+
+| Path | Contents |
+|---|---|
+| `data/cases/<case>/` | `rubric.json` and `patient_<language>.json` for the 10 study cases |
+| `data/physician_labels.csv` | physician ground truth for all 8,496 rubric decisions |
+| `results/transcripts/` | the 180 consultations (original language + English translation) |
+| `results/judges/<run>/` | every judge's reports, summary CSV and SHA-256 input manifest |
+| `examples/` | one sample patient case, plus two invalid cases used by tests |
+
+Patient files for D-068, D-071, D-076, D-086 and D-100 are not yet included. Their
+rubrics, transcripts and labels are.
+
+## Quick start
+
+These commands are free and make no API calls:
 
 ```bash
-python -m indic_bench.main validate-config
+python -m indic_bench.main validate-config                 # redacted config check
+python -m decision_models_pipeline.run_decision_models --list   # 180/180 judged for every model
+python scripts/run_04_tables.py                            # rebuild the paper's tables and figures
+python -m decision_models_pipeline.run_judge --case-dir results/transcripts/D-006 \
+  --rubric data/cases/D-006/rubric.json --dry-run          # what a decision model receives
 ```
 
-## 1. Generate transcripts
-
-### One consultation
+To run one new consultation (**live**, a few US cents, needs `GEMINI_API_KEY` and
+`OPENROUTER_API_KEY`):
 
 ```bash
 python -m indic_bench.main run --case examples/patient_cases/D001_CASE_001.json --output-dir outputs
 ```
 
-The Doctor asks one question per turn, up to 19, then gives its top five diagnoses
-and a management plan. The Patient answers only from the case file and never sees the
-diagnosis. Models are set in `config/models.yaml`. Add `--language Hindi` (or Bengali,
-Kannada, Malayalam, Tamil) to run the consultation in that language. Non-English
-consultations are translated into English automatically and saved next to the
-original as `<name>_english.json`. To translate an existing transcript again:
+## Reproducing the paper
 
-```bash
-python -m indic_bench.main translate --transcript outputs/<transcript>.json
-```
+| Step | Command | API cost (study) | Output |
+|---|---|---|---|
+| 1. Generate transcripts | `scripts/run_01_generate_transcripts.sh D-006 …` | ≥ US$2 per case (live) | `outputs/` (study copy: `results/transcripts/`) |
+| 2. LLM judges | `scripts/run_02_llm_judges.sh` | US$15.00 + US$0.27 (live) | `results/judges/llm-*` |
+| 3. Decision models | `scripts/run_03_decision_models.sh` | ~US$2.20 for 7 hosted models (live) | `results/judges/*-english-v1` |
+| 4. Tables and figures | `python scripts/run_04_tables.py` | free (offline) | `decision_models_pipeline/analysis/**`, `results/judge_comparison.xlsx` |
 
-### A full case: three Doctor models × six languages
+Steps 1–3 are already done: their outputs are committed, so step 4 works straight
+after installation. Steps 2 and 3 skip runs that are already complete.
 
-```bash
-python -m indic_bench.main batch-run --batch-dir path/to/cases --case-id D-006 --output-root outputs
-```
+| Paper item | Produced by | Output file |
+|---|---|---|
+| TBD: owner to map table/figure numbers | `analysis/probability_analysis/jev_probability_analysis.py` | `jev_*` and `<model>/<model>_*` (calibration, CI bins, review band, threshold trade-off) |
+| TBD | `analysis/error_bins_table/plot_error_bins_table.py` | `error_bins_table.*` |
+| TBD | `analysis/quality_vs_latency/plot_quality_latency.py [--metric f1]` | `quality_vs_latency.*`, `f1_vs_latency.*` |
+| TBD | `analysis/cost_latency_sheet/build_cost_latency_sheet.py` | `judge_cost_latency.xlsx` |
+| TBD | `analysis/accuracy_bars/plot_accuracy_bars.py` | `accuracy_bars.*`: **not reproducible from this repo** (needs `Judge Error rates and Agreement.xlsx` and provider logos) |
+| TBD | `analysis/cost_per_evaluation/update_cost_latency_workbook.py` | `judge_cost_per_evaluation.*`: **not reproducible from this repo** (needs `Judge cost and latency data.xlsm`) |
 
-`--batch-dir` contains one folder per case, holding one patient file per language and
-one rubric:
+All `analysis/` paths are under `decision_models_pipeline/`. Pipeline details are in
+[docs/pipeline.md](docs/pipeline.md) and [docs/judges.md](docs/judges.md).
+
+## Repository structure
 
 ```text
-cases/
-  D-006 Handigodu Disease/
-    D-006-patient-english.json   D-006-patient-hindi.json     D-006-patient-bengali.json
-    D-006-patient-kannada.json   D-006-patient-malayalam.json D-006-patient-tamil.json
-    D-006-rubric.json
+src/indic_bench/                 Transcript generation, translation and the LLM judge (CLI: indic-bench)
+decision_models_pipeline/        Decision-model judges (Jev and every other Decisions-API model)
+  analysis/                      Scripts behind the paper's tables and figures
+  decision_models.yaml           Every judge in the study: endpoint, key variable, run folder
+  tests/                         Offline tests for the decision-model judge
+prompts/                         System prompts: Doctor, Patient, Translator, judge
+config/                          Model settings (YAML)
+data/                            Study cases, rubrics and physician labels (CC BY 4.0)
+results/                         Study transcripts and judge outputs (CC BY 4.0)
+scripts/                         run_01 … run_04: the paper pipeline, in order
+docs/                            Pipeline and judge details
+examples/                        One sample patient case (+ two invalid cases used by tests)
+tests/                           Offline tests for src/indic_bench (no API calls)
 ```
 
-For each Doctor model in `config/batch_models.yaml` and each language, `batch-run`
-generates the consultation, translates it into English, and scores it with the default
-LLM judge. The outputs look like this:
+## Results
 
-```text
-outputs/D-006/<doctor-model>/<language>/
-  D-006_1.json            transcript in the consultation language
-  D-006_1_english.json    English translation (non-English languages only)
-  D-006_judge_1.json      judge report
-```
+Agreement with physician grades on all 8,496 rubric decisions (180 transcripts),
+from `decision_models_pipeline/analysis/quality_vs_latency/quality_vs_latency.csv`
+and `analysis/cost_latency_sheet/`:
 
-The run can be restarted with the same command; finished jobs are skipped.
-`--preflight-only` checks the inputs and model access without generating anything.
+| Judge | Type | Accuracy | F1 | Median latency / transcript | Total cost |
+|---|---|---|---|---|---|
+| Jev | decision model | 98.0% | 0.970 | 11.1 s | US$0.21 |
+| Drex Max | decision model | 95.0% | 0.926 | 15.2 s | US$0.33 |
+| Mammoth-1 | decision model | 94.9% | 0.920 | 40.5 s | US$0.46 |
+| Clef | decision model | 94.8% | 0.920 | 13.8 s | US$0.28 |
+| Pplx Decider | decision model | 94.8% | 0.920 | 10.0 s | US$0.08 |
+| GPT-6 Luna | decision model | 94.3% | 0.909 | 11.3 s | US$0.72 |
+| Gemini 3.8 Flash | LLM judge | 94.0% | 0.904 | 129.8 s | US$15.00 |
+| Sarvam Prism | decision model | 93.3% | 0.894 | 18.1 s | US$0.14 |
+| DeepSeek V4 Flash | LLM judge | 92.2% | 0.878 | 94.0 s | US$0.27 |
 
-## 2. Score with an LLM judge
-
-```bash
-python -m indic_bench.main judge \
-  --transcript outputs/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
-  --rubric path/to/D-006-rubric.json \
-  --judge-config config/llm_judge_gemini-3.8-flash.yaml \
-  --output-dir outputs/judgments
-```
-
-| Config | Model | Settings |
-|---|---|---|
-| `config/llm_judge_gemini-3.8-flash.yaml` (default) | Gemini 3.8 Flash (Gemini API) | temperature 0, fixed seed, model-default thinking |
-| `config/llm_judge_deepseek-v4-flash.yaml` | DeepSeek V4 Flash (OpenRouter, DeepInfra FP8) | temperature 0, fixed seed, no reasoning |
-
-Each transcript is judged 3 times, and each rubric takes the majority verdict. The
-judge returns a score and a verbatim supporting quote for every awarded rubric.
-Responses with invalid scores or rubric IDs are re-requested up to twice.
-
-## 3. Score with a decision model
-
-Decision models answer typed questions through a Decisions API and return
-probabilities instead of text. `decision_models_pipeline` scores in three phases, and each phase
-sees only its own evidence:
-
-| Phase | Evidence | Question type |
-|---|---|---|
-| R1 history taking | the Doctor's questions | one yes/no (`noul`) per rubric, ≤12 per request; weight awarded if probability ≥ 0.5 |
-| R2 diagnosis | the five ranked diagnoses | one `choice` among ranks 1–5 or none; matches below 0.6 confidence count as none |
-| R3 management | the management plan | one yes/no per rubric, as for R1 |
-
-Each transcript is scored 3 times and each rubric takes the majority verdict.
-
-Score transcripts with Jev:
-
-```bash
-# One transcript
-python -m decision_models_pipeline.run_judge \
-  --transcript outputs/D-006/gpt-5.6-sol/hindi/D-006_1_english.json \
-  --rubric path/to/D-006-rubric.json
-
-# Every Doctor model × language of a case (English translations by default)
-python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 --rubric path/to/D-006-rubric.json
-
-# Print exactly what the model would receive, without calling the API
-python -m decision_models_pipeline.run_judge --case-dir outputs/D-006 --rubric path/to/D-006-rubric.json --dry-run
-```
-
-To use another decision model, pass `--model` and point the client at its endpoint
-with `JEV_BASE_URL`, `JEV_DECISIONS_PATH`, `JEV_AUTH_SCHEME` and `JEV_API_KEY`.
-`decision_models_pipeline/decision_models.yaml` lists the endpoint and settings for every model
-in the study:
-
-| Model | Model ID | Endpoint |
-|---|---|---|
-| Jev | `~typesafe/jev-latest` | OpenRouter |
-| Clef | `cloudflare/clef` | OpenRouter |
-| Drex Max | `nace-ai/drex-max` | OpenRouter |
-| GPT-6 Luna | `openai/gpt-6-luna-decisions` | OpenRouter |
-| Pplx Decider | `perplexity/pplx-decider-v1.2` | OpenRouter |
-| Mammoth-1 | `decision-models/baseten-mammoth-27b-latest` | Baseten |
-| Sarvam Prism | `sarvam-prism` | Sarvam |
-
-The file also lists Laya, a self-hosted model (start `laya-serve` on port 8012 before
-using it).
-
-`decision_models_pipeline/run_decision_models.py` re-runs the study for every model in that file.
-It re-scores the exact transcripts and rubrics of the Jev reference run (each checked
-by SHA-256), then rebuilds the analysis and the comparison workbook.
-`decision_models_pipeline/replay_llm_judge.py` does the same for the LLM judges. Both need the
-study data (see below). More detail is in [`decision_models_pipeline/README.md`](decision_models_pipeline/README.md).
-
-## Input formats
-
-**Patient case.** The Patient sees only this file:
-
-```json
-{
-  "case_id": "D-006",
-  "patient_identity": {"age_years": 56, "sex": "Male", "region": "..."},
-  "initial_message": "What the patient says first.",
-  "reveal_if_asked": [
-    {"topic": "fever", "information": ["I have had fever."]}
-  ]
-}
-```
-
-**Rubric.** It has three axes: R1 history taking, R2 diagnosis and R3 management.
-R1 and R3 items earn their weight (2, 1, or −2 for unsafe advice) or 0. R2 scores
-100/80/60/40/20 for the correct diagnosis at rank 1–5, or 0 if it is absent.
-
-```json
-{
-  "schema_version": "1.0",
-  "case_id": "D-006",
-  "axes": [
-    {"axis_id": "R1", "title": "Elicitation", "rubrics": [
-      {"rubric_id": "R1_001", "text": "Asks about onset.", "axis_code": "R1_ELICITATION", "weight": 2, "order": 1}]},
-    {"axis_id": "R2", "title": "Diagnosis", "diagnoses": ["Handigodu disease"]},
-    {"axis_id": "R3", "title": "Management", "rubrics": [
-      {"rubric_id": "R3_001", "text": "Refers to an orthopaedic surgeon.", "axis_code": "R3_MANAGEMENT", "weight": 2, "order": 1}]}
-  ]
-}
-```
-
-## Models used in the study
-
-| Role | Model |
-|---|---|
-| Doctor | Gemini 3.1 Pro (preview), GPT-5.6 Sol, Sarvam 105B (`config/batch_models.yaml`) |
-| Patient | Gemini 3.7 Flash |
-| Translator | Gemini 3.7 Flash, thinking level low |
-| LLM judges | Gemini 3.8 Flash, DeepSeek V4 Flash |
-| Decision-model judges | the seven models in the table above |
-
-## Tests
-
-```bash
-pytest
-```
-
-The tests run offline and make no API calls.
-
-## Data availability
-
-This repository contains code only. The study's patient cases, rubrics, transcripts,
-judge outputs and physician ground-truth labels are not included. Contact the authors
-for access.
+Laya (self-hosted) is in `results/judges/laya-english-v1` but is left out of the
+paper's comparison figures.
 
 ## Citation
 
-<!-- Add the citation once the paper is available. -->
+```bibtex
+@misc{indicbench2026,
+  title        = {System One Decision Models Outperform an LLM Judge at Matching Physician Rubric Grading, at a Fraction of the Cost},
+  author       = {{CRASH Lab, Koita Centre for Digital Health, Ashoka University}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/CRASH-Lab/indic-bench}},
+  note         = {Authors and venue TBD}
+}
+```
+
+See also [`CITATION.cff`](CITATION.cff).
+
+## License
+
+- Code: [MIT](LICENSE)
+- Data and results (`data/`, `results/`): [CC BY 4.0](data/LICENSE)
+
+## Contact
+
+CRASH Lab, Koita Centre for Digital Health, Ashoka University. TBD: owner to add a
+contact email. Please report problems through
+[GitHub issues](https://github.com/CRASH-Lab/indic-bench/issues).

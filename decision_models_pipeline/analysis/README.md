@@ -3,11 +3,17 @@
 Each folder holds the script for one graph or table. Run every script from the
 repository root, after `pip install -e ".[analysis]"`.
 
-**Data not included.** The scripts read the study data: the physician ground-truth
-sheet, the judge run folders, and the cost/latency and agreement workbooks named in
-the table below. `accuracy_bars` also needs the provider logos in
-`accuracy_bars/logos/`. None of these are in this repository, so the scripts run only
-when that data is placed at the expected paths.
+**Data.** The scripts read the physician ground truth (`data/physician_labels.csv`)
+and the judge run folders (`results/judges/`), both in this repository.
+`python scripts/run_04_tables.py` runs every script that works from these files.
+Two need files that are **not** in this repository, and run only when you place them
+at the paths below:
+
+- `accuracy_bars` needs `quality_vs_latency/Judge Error rates and Agreement.xlsx` (its
+  95% CIs) and provider logos in `accuracy_bars/logos/` (third-party trademarks, not
+  redistributed).
+- `cost_per_evaluation` needs `cost_per_evaluation/Judge cost and latency data.xlsm`.
+- `quality_vs_latency --metric macro_f1` also reads the agreement workbook.
 
 | Folder | Script | Outputs |
 |---|---|---|
