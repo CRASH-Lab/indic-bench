@@ -418,7 +418,8 @@ def fig_roc(roc, out):
         ax_a.set_yticks(np.arange(0, 1.01, 0.2))
         ax_a.set_aspect("equal", adjustable="box")
         ax_a.add_patch(Rectangle((zoom_x[0], zoom_y[0]), zoom_x[1] - zoom_x[0], zoom_y[1] - zoom_y[0],
-                                 fill=False, edgecolor=grey, linewidth=0.6, zorder=5, clip_on=False))
+                                 fill=False, edgecolor="#555555", linewidth=1.0, zorder=5,
+                                 clip_on=False))
         ax_b.set_xlim(*zoom_x)
         ax_b.set_ylim(*zoom_y)
         ax_b.set_xticks(np.arange(0, 0.101, 0.02))
