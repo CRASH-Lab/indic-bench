@@ -31,6 +31,8 @@ decision_models_pipeline/analysis/accuracy_bars/logos/
 Inputs/
 *.xlsx
 *.xlsm
+# ...except the paper's released score sheets (no transcript or rubric text)
+!results/sheets/*.xlsx
 decision_models_pipeline/*.csv
 
 # Local experiments not part of this release
