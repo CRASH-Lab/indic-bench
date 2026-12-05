@@ -3,6 +3,7 @@
 Inputs:  data/physician_labels.csv, results/judges/*/ (judge reports, text removed)
 Outputs: decision_models_pipeline/analysis/**  (PNG/PDF/SVG figures and CSV tables)
          results/judge_comparison.xlsx         (every judge's decision next to the physician's)
+         figures/*.pdf, figures/figure_data.csv (the paper's Figs. 1, 3, 4, S2 and S3)
 Keys:    none
 Cost:    free (offline). Needs: pip install -e ".[analysis]"
 
@@ -32,6 +33,7 @@ STEPS: list[tuple[str, list[str]]] = [
     ("accuracy vs latency", [str(ANALYSIS / "quality_vs_latency" / "plot_quality_latency.py")]),
     ("F1 vs latency", [str(ANALYSIS / "quality_vs_latency" / "plot_quality_latency.py"), "--metric", "f1"]),
     ("cost and latency sheet", [str(ANALYSIS / "cost_latency_sheet" / "build_cost_latency_sheet.py")]),
+    ("paper figures (Figs. 1, 3, 4, S2, S3)", [str(ROOT / "scripts" / "make_figures.py")]),
 ]
 OPTIONAL: list[tuple[str, Path, list[str]]] = [
     ("accuracy bars", ANALYSIS / "quality_vs_latency" / "Judge Error rates and Agreement.xlsx",

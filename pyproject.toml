@@ -44,6 +44,7 @@ analysis = [
   "openpyxl>=3.1,<4",
   "pandas>=2.1,<3",
   "pillow>=10,<13",
+  "scikit-learn>=1.3,<2",  # ROC curves (scripts/make_figures.py)
   "scipy>=1.11,<2",
 ]
 

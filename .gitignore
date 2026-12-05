@@ -33,6 +33,8 @@ Inputs/
 *.xlsm
 # ...except the paper's released score sheets (no transcript or rubric text)
 !results/sheets/*.xlsx
+# 300-dpi PNG previews written by scripts/make_figures.py --png
+figures/*.png
 decision_models_pipeline/*.csv
 
 # Local experiments not part of this release

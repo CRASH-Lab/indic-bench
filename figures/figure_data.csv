@@ -1,0 +1,10 @@
+judge,group,run,n,physician_met,accuracy,ci_low,ci_high,missed_credit,false_credit,median_time_s,time_q1_s,time_q3_s,conversations
+Jev 1.14,decision,jev1.14-english-v1,8496,2866,98.01,97.66,98.33,109,60,11.05,10.14,12.51,180
+Clef,decision,clef-english-v1,8496,2866,94.81,94.35,95.25,339,102,13.77,12.3,14.83,180
+Drex Max,decision,drex-max-english-v1,8496,2866,94.96,94.44,95.48,194,234,15.22,13.92,16.7,180
+GPT-6 Luna (Decisions API),decision,gpt-6-luna-decisions-english-v1,8496,2866,94.29,93.79,94.79,433,52,11.27,9.56,13.39,180
+Mammoth-1,decision,mammoth-1-baseten-english-v1,8496,2866,94.88,94.4,95.35,371,64,40.45,33.75,54.31,180
+Pplx Decider v1.2,decision,pplx-decider-v1.2-english-v1,8496,2866,94.76,94.32,95.21,318,127,9.96,9.14,10.55,180
+Sarvam Prism,decision,sarvam-prism-english-v1,8496,2866,93.33,92.73,93.9,483,84,18.11,11.83,22.7,180
+Gemini 3.8 Flash,llm,llm-gemini-3.8-flash-v3_2-english-v1,8496,2866,94.01,93.54,94.47,458,51,129.79,111.95,164.46,180
+DeepSeek V4 Flash,llm,llm-deepseek-v4-flash-v3_2-english-v1,8496,2866,92.22,91.66,92.78,488,173,93.96,76.85,120.17,180

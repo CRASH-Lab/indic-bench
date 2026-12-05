@@ -132,18 +132,20 @@ the committed scores, offline.
 | Paper item | Reproduced here | Produced by | Output |
 |---|---|---|---|
 | Table 1 | yes (point estimates) | `analysis/quality_vs_latency/` (accuracy, latency, `tp`/`fp`/`fn`/`tn`, from which the other metrics follow) and `analysis/cost_latency_sheet/` (cost) | `quality_vs_latency.csv`, `judge_cost_latency.xlsx` |
-| Figure 2a: accuracy with 95% CIs | no: needs `Judge Error rates and Agreement.xlsx` and provider logos | `analysis/accuracy_bars/plot_accuracy_bars.py` | `accuracy_bars.*` |
-| Figure 2b: accuracy vs median latency | yes | `analysis/quality_vs_latency/plot_quality_latency.py` | `quality_vs_latency.*` |
-| Figure 3, Figure S3: missed and false credits | values yes (plot script not in repo) | `quality_vs_latency.csv` (`fn`, `fp`, `tp`, `tn`) | |
+| Figure 1: accuracy with 95% CIs | yes, as published | `scripts/make_figures.py` | `figures/fig1_accuracy_judge_colours.pdf` |
+| Figure 3: missed and false credit | yes, as published | `scripts/make_figures.py` | `figures/fig3_credits.pdf` |
+| Figure 4: accuracy vs median time | yes, as published | `scripts/make_figures.py` | `figures/fig4_time.pdf` |
+| Figure S2: confusion matrices | yes, as published | `scripts/make_figures.py` | `figures/figS2_confusion.pdf` |
+| Figure S3: ROC curves of the decision models | yes | `scripts/make_figures.py` | `figures/figS3_roc.pdf` |
 | Figure S4: Jev probabilities by case | yes | `analysis/probability_analysis/jev_probability_analysis.py` | `jev_probabilities_by_case.png` |
 | Figure S5: errors at different thresholds | yes, one panel per model | `analysis/probability_analysis/` (`run_decision_models --stages analyse`) | `jev_threshold_tradeoff.png`, `<model>/<model>_threshold_tradeoff.png` |
-| Figure S6: ROC curves | no (script not in repo) | | |
 | Table S1: rubric evaluations per case | yes | `data/physician_labels.csv` (count rows per `CaseID` and axis) | |
 | Table S7: tokens, cost, latency | yes | `analysis/cost_latency_sheet/build_cost_latency_sheet.py` | `judge_cost_latency.xlsx` |
 | Table S8: model settings | | `config/*.yaml`, `decision_models_pipeline/decision_models.yaml` | |
 | Tables S2–S6, S9–S15: per-domain/language/doctor/disease agreement, bootstrap CIs, McNemar tests, score bias, run-to-run agreement | no (scripts not in repo) | | |
 
-All `analysis/` paths are under `decision_models_pipeline/`. The pipeline scripts that
+All `analysis/` paths are under `decision_models_pipeline/`. [figures/README.md](figures/README.md)
+says how each paper figure is computed and how to reproduce the published PDFs exactly. The pipeline scripts that
 made the scores are `scripts/run_01_generate_transcripts.sh`,
 `scripts/run_02_llm_judges.sh` and `scripts/run_03_decision_models.sh`. Each one states
 its inputs and API cost at the top. Re-judging the study transcripts needs the
@@ -162,7 +164,8 @@ prompts/                         System prompts: Doctor, Patient, Translator, ju
 config/                          Model settings (YAML)
 data/                            Physician reference labels (CC BY 4.0)
 results/                         Judge decisions, probabilities, cost and latency (CC BY 4.0)
-scripts/                         run_01 … run_04 (the paper pipeline)
+figures/                         The paper's data figures (PDF), as published, and the numbers behind them
+scripts/                         run_01 … run_04 (the paper pipeline) and make_figures.py
 docs/                            Pipeline and judge details
 examples/                        One sample patient case (+ two invalid cases used by tests)
 tests/                           Offline tests for src/indic_bench (no API calls)
