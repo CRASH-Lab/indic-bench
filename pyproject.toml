@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "indic-bench"
 version = "0.1.0"
-description = "Code for \"System One Decision Models Match or Outperform an LLM Judge at Physician-Validated Rubric Grading, at a Fraction of the Cost\""
+description = "Code for \"System One Decision Models Match or Outperform Large Language Model Judges in Physician-Validated Rubric Grading at a Fraction of the Cost\""
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
