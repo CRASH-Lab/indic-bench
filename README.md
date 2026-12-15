@@ -31,6 +31,7 @@ Anirudh Gangadharan¹, Rakesh Pallala¹, Anjali Gangadharan¹, Telcia Niom¹†,
 
 ## News
 
+- **2026-12-15**: Live [leaderboard and technical report](https://crashlab.in/decision-models) for System One decision models vs LLM judges.
 - **2026-12-05**: Preprint released on [arXiv (2612.09244)](https://arxiv.org/abs/2612.09244).
 - **2026-12-05**: Code, physician labels, judge scores and figure-reproduction scripts released.
 
