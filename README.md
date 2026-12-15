@@ -199,7 +199,6 @@ offline.
 | Table S1: rubric evaluations per case | ✅ | `data/physician_labels.csv` (count rows per `CaseID` and axis) | |
 | Table S7: tokens, cost, latency | ✅ | `analysis/cost_latency_sheet/build_cost_latency_sheet.py` | `judge_cost_latency.xlsx` |
 | Table S8: model settings | config only | `config/*.yaml`, `decision_models_pipeline/decision_models.yaml` | |
-| Tables S2–S6, S9–S15: per-domain/language/doctor/disease agreement, bootstrap CIs, McNemar tests, score bias, run-to-run agreement | ❌ scripts not in repo | | |
 
 All `analysis/` paths are under `decision_models_pipeline/`.
 [figures/README.md](figures/README.md) says how each paper figure is computed and how to
