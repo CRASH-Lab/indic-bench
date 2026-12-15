@@ -7,7 +7,7 @@
 [![Data license: CC BY 4.0](https://img.shields.io/badge/data%20license-CC%20BY%204.0-lightgrey.svg)](data/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
 
-**[Paper](https://arxiv.org/abs/2612.09244)** · **[PDF](https://arxiv.org/pdf/2612.09244)** · **[Figures](figures/README.md)** · **[Datasheet](data/README.md)** · **[Cite](#citation)**
+**[Paper](https://arxiv.org/abs/2612.09244)** · **[PDF](https://arxiv.org/pdf/2612.09244)** · **[Leaderboard](https://crashlab.in/decision-models)** · **[Figures](figures/README.md)** · **[Datasheet](data/README.md)** · **[Cite](#citation)**
 
 Anirudh Gangadharan¹, Rakesh Pallala¹, Anjali Gangadharan¹, Telcia Niom¹†, Disha Agrawal¹†, Anurag Agrawal², Suvrankar Datta¹\*
 
